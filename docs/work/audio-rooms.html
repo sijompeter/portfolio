@@ -1,4 +1,928 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Sijo M Peter</title><meta name="robots" content="noindex">
-<link rel="canonical" href="https://sijompeter.github.io/portfolio/"><meta http-equiv="refresh" content="0; url=../#work"><script>location.replace("../#work")</script></head>
-<body><p><a href="../#work">Continue to Sijo M Peter's portfolio</a></p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live trading talk, moved from Discord into the app · Sijo M Peter</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="description" content="Case study: bringing live trading audio rooms from Discord into the Marketfeed app, for listeners, moderators and hosts.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://sijompeter.github.io/portfolio/work/audio-rooms.html">
+<link rel="icon" href="../assets/v2/favicon-round.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/v2/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../assets/v2/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/v2/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sijo M Peter">
+<meta property="og:title" content="Live trading talk, moved from Discord into the app · Sijo M Peter">
+<meta property="og:description" content="Case study: bringing live trading audio rooms from Discord into the Marketfeed app, for listeners, moderators and hosts.">
+<meta property="og:url" content="https://sijompeter.github.io/portfolio/work/audio-rooms.html">
+<meta property="og:image" content="https://sijompeter.github.io/portfolio/assets/v2/og-image.jpg">
+<meta property="og:image:secure_url" content="https://sijompeter.github.io/portfolio/assets/v2/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sijo M Peter, Senior Product Designer. Growth, Conversion &amp; Retention. FinTech &amp; High-Ticket Products. 0 to 1 and scale.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Live trading talk, moved from Discord into the app · Sijo M Peter">
+<meta name="twitter:description" content="Case study: bringing live trading audio rooms from Discord into the Marketfeed app, for listeners, moderators and hosts.">
+<meta name="twitter:image" content="https://sijompeter.github.io/portfolio/assets/v2/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Sijo M Peter, portfolio V2. Shared foundation for every page.
+   Layout: one centred 1120px column, floating pill nav, lavender light in hero and footer,
+   soft grey cards, ink controls with a purple fill on hover. Light only by design. */
+:root{color-scheme:light;
+  --ink:#0F0F0F; --ink-2:#4A4A52; --muted:#8A8B98; --line:#E8E8EE; --line-2:#D9D9E2;
+  --bg:#FFFFFF; --surface:#F6F6F9; --surface-2:#EFEFF4;
+  --accent:#6944F7; --accent-2:#9B85FF; --accent-soft:#EEEAFF; --accent-ink:#4F2BE0;
+  --amber:#FFBE4C; --teal:#40C4AA; --blue:#3381FF; --red:#F0565B; --green:#22C55E;
+  --display:"Onest",ui-sans-serif,system-ui,sans-serif; --text:"Inter",ui-sans-serif,system-ui,sans-serif; --hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  --maxw:1120px; --gutter:24px; --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/26px var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:calc(var(--maxw) + var(--gutter)*2);margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance}
+
+/* type scale */
+.d1{font:600 72px/76px var(--display);letter-spacing:-0.055em}
+.d2{font:600 56px/62px var(--display);letter-spacing:-0.045em}
+.d3{font:500 40px/50px var(--display);letter-spacing:-0.035em}
+.h3{font:600 40px/46px var(--display);letter-spacing:-0.04em}
+.h4{font:600 22px/28px var(--display);letter-spacing:-0.02em}
+.lede{color:var(--ink-2);font-size:18px;line-height:28px;max-width:min(100%,52ch)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow svg{width:12px;height:12px;color:var(--accent)}
+.head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;margin-bottom:64px}
+.head .lede{margin:0 auto}
+
+/* buttons: the icon disc floods the pill on hover, the icon swaps and the label rolls */
+.btn{--fill:var(--accent);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 24px 0 6px;border-radius:999px;font:600 15px/1 var(--text);white-space:nowrap;transition:color .35s var(--ease),box-shadow .35s var(--ease)}
+.btn .bi{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;overflow:visible}
+.btn .bi::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--fill);z-index:-1;transition:transform .6s var(--ease)}
+.btn .bi i{grid-area:1/1;width:40px;height:40px;display:grid;place-items:center;overflow:hidden;border-radius:50%}
+.btn .bi svg{grid-area:1/1;width:16px;height:16px;transition:transform .45s var(--ease)}
+.btn .bi svg + svg{transform:translateX(-34px)}
+.btn.v .bi svg + svg{transform:translateY(-34px)}
+.btn .bt{display:grid;overflow:hidden;height:1.25em;line-height:1.25em}
+.btn .bt span{grid-area:1/1;transition:transform .45s var(--ease)}
+.btn .bt span + span{transform:translateY(105%)}
+.btn:hover .bi::before,.btn:focus-visible .bi::before{transform:scale(var(--grow,14))}
+.btn:hover .bi svg,.btn:focus-visible .bi svg{transform:translateX(34px)}
+.btn.v:hover .bi svg,.btn.v:focus-visible .bi svg{transform:translateY(34px)}
+.btn:hover .bi svg + svg,.btn:focus-visible .bi svg + svg,.btn.v:hover .bi svg + svg,.btn.v:focus-visible .bi svg + svg{transform:none}
+.btn:hover .bt span,.btn:focus-visible .bt span{transform:translateY(-105%)}
+.btn:hover .bt span + span,.btn:focus-visible .bt span + span{transform:none}
+.btn:active{transform:scale(.97)}
+.btn.back .bi svg + svg{transform:translateX(34px)}
+.btn.back:hover .bi svg,.btn.back:focus-visible .bi svg{transform:translateX(-34px)}
+.btn.back:hover .bi svg + svg,.btn.back:focus-visible .bi svg + svg{transform:none}
+.btn-ink{background:var(--ink);color:#fff;--fill:var(--accent)}
+.btn-ink .bi{color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2);--fill:var(--ink)}
+.btn-ghost .bi{color:#fff}
+.btn-ghost:hover,.btn-ghost:focus-visible{color:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+.btn-sm{height:44px;padding:0 18px 0 5px;gap:10px;font-size:14px}
+.btn-sm .bi,.btn-sm .bi i{width:34px;height:34px}
+.btn-sm .bi svg{width:14px;height:14px}
+
+/* floating nav */
+.fnav{position:fixed;left:0;right:0;top:calc(14px + env(safe-area-inset-top,0px));z-index:60;display:flex;justify-content:center;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));pointer-events:none}
+.fbar{pointer-events:auto;position:relative;width:100%;max-width:820px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 7px 7px 22px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(1.7) blur(18px);backdrop-filter:saturate(1.7) blur(18px);box-shadow:0 0 0 1px rgba(15,15,15,.06),0 14px 34px -18px rgba(40,25,120,.32);transition:max-width .6s var(--ease),padding .5s var(--ease),background .4s,box-shadow .4s,transform .5s var(--ease)}
+.fnav.compact .fbar{max-width:660px;padding-left:18px;background:rgba(255,255,255,.86);box-shadow:0 0 0 1px rgba(15,15,15,.07),0 18px 40px -16px rgba(40,25,120,.38)}
+.brand{display:flex;align-items:center;flex:none}
+.brand svg{height:26px;width:auto;transition:transform .4s var(--ease)}
+.brand:hover svg{transform:rotate(-4deg) scale(1.04)}
+.links{display:flex;gap:2px}
+.links a{padding:9px 14px;border-radius:999px;font:500 14px/1 var(--text);color:var(--ink-2);transition:background .25s,color .25s}
+.links a:hover{background:rgba(15,15,15,.06);color:var(--ink)}
+.links a.on{background:var(--ink);color:#fff}
+.burger{display:none;width:44px;height:44px;border-radius:50%;background:var(--ink);flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:16px;height:1.5px;background:#fff;transition:transform .3s var(--ease),opacity .2s}
+.fnav.open .burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.fnav.open .burger span:nth-child(2){opacity:0}
+.fnav.open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mmenu{display:none}
+
+/* detached back button: sits just left of the floating bar, a circle at rest, opens to "Back to home" once the bar compacts */
+.bk{position:absolute;right:calc(100% + 12px);width:max-content;top:50%;transform:translateY(-50%);display:flex;align-items:center;height:58px;padding:7px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(1.7) blur(18px);backdrop-filter:saturate(1.7) blur(18px);box-shadow:0 0 0 1px rgba(15,15,15,.06),0 14px 34px -18px rgba(40,25,120,.32);transition:background .4s,box-shadow .4s}
+.bk-i{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;overflow:hidden;transition:background .35s var(--ease)}
+.bk-i svg{grid-area:1/1;width:16px;height:16px;transition:transform .45s var(--ease)}
+.bk-i svg + svg{transform:translateX(34px)}
+.bk:hover .bk-i,.bk:focus-visible .bk-i{background:var(--accent)}
+.bk:hover .bk-i svg,.bk:focus-visible .bk-i svg{transform:translateX(-34px)}
+.bk:hover .bk-i svg + svg,.bk:focus-visible .bk-i svg + svg{transform:none}
+.bk-t{display:grid;grid-template-columns:0fr;opacity:0;transition:grid-template-columns .55s var(--ease),opacity .3s var(--ease)}
+.bk-t span{overflow:hidden;white-space:nowrap;font:600 14px/1 var(--text);color:var(--ink);padding:0}
+.fnav.compact .bk{background:rgba(255,255,255,.86);box-shadow:0 0 0 1px rgba(15,15,15,.07),0 18px 40px -16px rgba(40,25,120,.38)}
+.fnav.compact .bk-t{grid-template-columns:1fr;opacity:1;transition:grid-template-columns .55s var(--ease),opacity .4s var(--ease) .12s}
+.fnav.compact .bk-t span{padding:0 14px 0 12px}
+@media (max-width:1219px){.fnav.compact .bk-t{grid-template-columns:0fr;opacity:0}.fnav.compact .bk-t span{padding:0}}
+@media (max-width:1099px){.fnav.has-back .fbar{margin-left:70px}}
+
+/* footer */
+.cta-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.cta-top .dl{flex:none;margin-bottom:10px}
+.reach{display:grid;grid-template-columns:1.25fr 1fr auto;margin-top:56px}
+.reach .cell{display:flex;flex-direction:column;gap:14px;padding:32px 40px 6px;border-left:1px solid var(--line-2);min-width:0}
+.reach .cell:first-child{border-left:0;padding-left:0}
+.reach .cell:last-child{padding-right:0}
+.reach .col-l{margin-bottom:0}
+.ct{align-self:flex-start;font:500 26px/32px var(--display);letter-spacing:-0.02em;color:var(--ink);text-decoration:none;background:none;border:0;padding:0;text-align:left;white-space:nowrap;transition:color .25s var(--ease)}
+.ct:hover,.ct:focus-visible{color:var(--accent)}
+.ct-mail{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%236944F7' stroke='white' stroke-width='2'/%3E%3Crect x='13' y='13' width='9' height='9' rx='2' fill='none' stroke='white' stroke-width='1.9'/%3E%3Cpath d='M19 13v-1.5a2 2 0 00-2-2h-5a2 2 0 00-2 2v5a2 2 0 002 2H13' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E") 16 16,copy}
+.ct-wa{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2325D366' stroke='white' stroke-width='2'/%3E%3Cpath d='M16 8.6a7.3 7.3 0 00-6.3 11l-1 3.7 3.8-1A7.3 7.3 0 1016 8.6z' fill='none' stroke='white' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M13.4 13c.2-.5.5-.5.7-.5h.4c.2 0 .3 0 .4.3l.6 1.4c0 .2 0 .3-.1.4l-.4.5c-.1.1-.1.3 0 .4.4.7 1.2 1.5 2 1.9.2.1.3.1.4 0l.5-.6c.1-.1.3-.2.4-.1l1.4.7c.2.1.2.2.2.4 0 .5-.4 1.2-1 1.3-.6.1-1.3.1-2.6-.5a7.6 7.6 0 01-3.2-3c-.6-1-.4-1.8-.1-2.2z' fill='white'/%3E%3C/svg%3E") 16 16,pointer}
+.ct-note{min-height:18px;font:500 13px/18px var(--text);color:var(--accent-ink);opacity:0;transform:translateY(-4px);transition:opacity .25s var(--ease),transform .3s var(--ease)}
+.ct-note.show{opacity:1;transform:none}
+@media (hover:none){.ct-note:empty::before{content:attr(data-touch);color:var(--muted)}.ct-note{opacity:1;transform:none}}
+.social{display:flex;gap:10px}
+.social a{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2);transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.social a svg{width:22px;height:22px}
+.social a:hover{background:var(--ink);color:#fff;transform:translateY(-3px)}
+.knock{fill:#fff;transition:fill .3s var(--ease)}
+.social a:hover .knock{fill:var(--ink)}
+.legal{margin-top:48px!important}
+@media (max-width:1199px){.reach .cell{padding-left:28px;padding-right:28px}.ct{font-size:22px;line-height:28px}}
+@media (max-width:900px){
+  .reach{grid-template-columns:1fr 1fr}
+  .reach .cell:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line-2);margin-top:24px;padding-top:28px}
+}
+@media (max-width:767px){
+  .cta-top{flex-direction:column;align-items:flex-start;gap:28px}
+  .reach{grid-template-columns:1fr;margin-top:44px}
+  .reach .cell{border-left:0;padding:22px 0 4px;border-top:1px solid var(--line-2)}
+  .reach .cell:first-child{border-top:0}
+  .reach .cell:nth-child(3){margin-top:0;padding-top:22px}
+  .ct{font-size:21px;line-height:28px}
+}
+
+.contact{position:relative;background:var(--surface);padding:128px 0 0;overflow:hidden;isolation:isolate}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 85% 0%,rgba(155,133,255,.28),rgba(155,133,255,0) 70%)}
+.cta{font:600 88px/96px var(--display);letter-spacing:-0.055em;max-width:900px}
+.cta .h{font:600 1.16em/1 var(--hand);letter-spacing:-0.005em;color:var(--accent);display:inline-grid;vertical-align:baseline;position:relative;top:.045em;padding:0 .06em 0 .02em;clip-path:inset(-0.35em -0.2em -0.3em -0.1em)}
+.cta .h .wd{grid-area:1/1;transform:translateY(0.9em);opacity:0;transition:transform .7s var(--ease),opacity .5s var(--ease)}
+.cta .h .wd.on{transform:none;opacity:1;transition-delay:.08s}
+.cta .h .wd.out{transform:translateY(-0.9em);opacity:0}
+.cta .h .wd.reset{transition:none}
+.cta-row{display:grid;grid-template-columns:auto 1fr auto;gap:72px;align-items:end;margin-top:72px}
+.col-l{font:500 13px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;display:block}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line-2);margin-top:56px;padding-top:28px;font-size:15px;color:var(--muted)}
+.footer-art{display:block;width:100%;height:auto;margin-top:48px;user-select:none;pointer-events:none}
+
+/* reveal */
+.js .rv:not(.in){opacity:0;transform:translateY(28px);filter:blur(6px)}
+.rv{transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
+@media (prefers-reduced-motion:reduce){
+  .js .rv:not(.in),.rv{opacity:1;transform:none;filter:none;transition:none}
+  html{scroll-behavior:auto}
+  .btn .bi::before,.btn .bi svg,.btn .bt span{transition:none}
+}
+
+@media (max-width:1199px){
+  .d1{font-size:60px;line-height:64px}
+  .d2{font-size:48px;line-height:54px}
+  .d3{font-size:34px;line-height:44px}
+  .h3{font-size:36px;line-height:42px}
+  .cta{font-size:72px;line-height:80px}
+  .cta-row{grid-template-columns:1fr 1fr;gap:40px}
+  .cta-row .btn{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:900px){
+  .links,.fbar .btn-desk{display:none}
+  .burger{display:flex}
+  .fbar{padding:6px 6px 6px 18px}
+  .bk{height:56px;padding:6px}
+  .fnav.compact .fbar{max-width:820px}
+  .mmenu{display:block;position:absolute;left:0;right:0;top:calc(100% + 10px);background:#fff;border-radius:24px;box-shadow:0 0 0 1px rgba(15,15,15,.06),0 24px 48px -16px rgba(30,20,90,.3);padding:10px;opacity:0;transform:translateY(-8px) scale(.98);transform-origin:50% 0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+  .fnav.open .mmenu{opacity:1;transform:none;pointer-events:auto}
+  .mmenu a.l{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:14px;font:500 18px/24px var(--display)}
+  .mmenu a.l:hover{background:var(--surface)}
+  .mmenu a.l svg{width:16px;height:16px;color:var(--muted)}
+  .mmenu .btn{width:100%;margin-top:8px}
+}
+@media (max-width:767px){
+  :root{--gutter:20px}
+  .d1{font-size:44px;line-height:48px;letter-spacing:-0.05em}
+  .d2{font-size:36px;line-height:42px;letter-spacing:-0.045em}
+  .d3{font-size:26px;line-height:34px;letter-spacing:-0.03em}
+  .h3{font-size:28px;line-height:34px}
+  .h4{font-size:20px;line-height:26px}
+  .lede{font-size:16px;line-height:25px}
+  .head{margin-bottom:40px;gap:14px}
+  .contact{padding-top:80px}
+  .cta{font-size:44px;line-height:52px}
+  .cta-row{grid-template-columns:1fr;gap:32px;margin-top:40px}
+    .legal{font-size:14px}
+  .footer-art{margin-top:32px}
+}
+
+.links a[download]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%236944F7' stroke='white' stroke-width='2'/%3E%3Cpath d='M16 9v11M11 15.5l5 5 5-5M10.5 23h11' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16,pointer}
+.knock{fill:#fff;transition:fill .3s var(--ease)}
+.social a:hover .knock{fill:var(--ink)}
+
+.fbar .btn-desk .btn-ink{transition:background .45s var(--ease),color .45s var(--ease),box-shadow .45s var(--ease)}
+.fnav:not(.compact) .fbar .btn-desk .btn-ink{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2);--fill:var(--ink)}
+.fnav:not(.compact) .fbar .btn-desk .btn-ink .bi::before{background:var(--ink)}
+.fnav:not(.compact) .fbar .btn-desk .btn-ink:hover{color:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* case study page */
+.cs-top{padding-top:118px}
+.cs-top:empty{height:0}
+.cs-hero{padding-top:36px;padding-bottom:56px}
+.cs-hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tag{font:500 13px/1 var(--text);padding:10px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--ink-2);background:#fff}
+.cs-hero h1{max-width:15em}
+.cs-hero .lede{margin-top:20px;max-width:min(100%,56ch)}
+.meta{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:16px 64px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.meta dt{font:500 13px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.meta dd{font:500 17px/24px var(--display);letter-spacing:-0.01em;display:flex;align-items:center;gap:8px}
+.meta .live{position:relative;width:9px;height:9px;border-radius:50%;background:var(--green)}
+.meta .live::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--green);animation:breathe 2.4s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes breathe{0%{transform:scale(1);opacity:.45}70%{transform:scale(2.8);opacity:0}100%{transform:scale(2.8);opacity:0}}
+.stage{position:relative;border-radius:40px;overflow:hidden;background:radial-gradient(70% 90% at 50% 0%,#fff 0%,rgba(255,255,255,0) 70%),repeating-linear-gradient(90deg,rgba(105,68,247,.05) 0 2px,rgba(105,68,247,0) 2px 44px,rgba(105,68,247,.16) 104px,rgba(105,68,247,.04) 106px 108px),linear-gradient(90deg,#A894FF 0%,#DCD3FF 22%,#F3F0FF 50%,#DCD3FF 78%,#A894FF 100%)}
+.stage.hero-stage{height:560px;display:flex;justify-content:center;align-items:flex-start;gap:28px;padding-top:56px}
+.stage.soft{background:linear-gradient(160deg,#F6F6F9 0%,#ECE8FF 100%)}
+
+section.cs{padding:120px 0}
+section.cs.alt{background:var(--surface)}
+.cs .head{margin-bottom:56px}
+.cs .head.left{align-items:flex-start;text-align:left}
+.prose{display:flex;flex-direction:column;gap:20px;max-width:min(100%,62ch)}
+.prose p{font-size:18px;line-height:30px;color:var(--ink-2)}
+.ctx{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:start}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:40px 32px;padding-top:6px}
+.fig b{display:block;font:600 48px/52px var(--display);letter-spacing:-0.045em}
+.fig span{display:block;font-size:15px;line-height:22px;color:var(--ink-2);margin-top:8px;max-width:24ch}
+
+.problems{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center;margin-top:96px}
+.problems .col{display:flex;flex-direction:column;gap:28px}
+.pcard{background:var(--surface);border-radius:28px;padding:28px;transition:background .3s}
+.pcard:hover{background:var(--surface-2)}
+.pcard h3{margin-bottom:10px}
+.pcard p{font-size:15.5px;line-height:24px;color:var(--ink-2)}
+.pcard .pi{width:40px;height:40px;border-radius:12px;background:#FFF1F1;display:grid;place-items:center;color:#D9484E;margin-bottom:18px;box-shadow:inset 0 0 0 1px #F9D9DA}
+.pcard .pi svg{width:20px;height:20px}
+
+.note{text-align:center;font-style:italic;font-size:14px;line-height:22px;color:var(--muted);margin-top:32px}
+
+
+
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 28px}
+.step{display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.step .ph-wrap{position:relative;width:100%;display:flex;justify-content:center;padding:28px 0 0;border-radius:28px;background:var(--surface);height:470px;overflow:hidden}
+.step p{font-size:15px;line-height:23px;color:var(--ink-2);max-width:30ch}
+.step .n{font:600 12px/1 var(--text);letter-spacing:.1em;color:var(--accent);margin-bottom:-12px}
+
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.feat + .feat{margin-top:128px}
+.feat.flip .feat-copy{order:2}
+.feat-copy{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.feat-copy p{font-size:17px;line-height:28px;color:var(--ink-2);max-width:min(100%,50ch)}
+.feat .stage{height:520px;display:flex;justify-content:center;align-items:flex-start;padding-top:48px;gap:20px}
+.center-block{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.center-block .lede{max-width:min(100%,60ch)}
+.wide{margin-top:56px;height:520px;display:flex;justify-content:center;align-items:flex-start;gap:28px;padding-top:48px}
+
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.oc{background:#fff;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 0 1px var(--line)}
+.oc .big{font:600 56px/1 var(--display);letter-spacing:-0.05em;display:flex;align-items:center;gap:8px}
+.oc .big svg{width:36px;height:36px;color:var(--accent)}
+.oc h3{font:600 20px/26px var(--display);letter-spacing:-0.02em}
+.oc p{font-size:15px;line-height:23px;color:var(--ink-2)}
+
+.next{display:flex;justify-content:center;margin-top:64px}
+
+
+/* section divider: hairline with a small cross, used only between same-colour sections */
+.divider{position:relative;height:1px;max-width:880px;margin:0 auto;background:linear-gradient(90deg,rgba(217,217,226,0),var(--line-2) 18%,var(--line-2) 82%,rgba(217,217,226,0))}
+.divider span{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;background:#fff}
+.divider span::before,.divider span::after{content:"";position:absolute;left:50%;top:50%;background:var(--muted);border-radius:1px}
+.divider span::before{width:11px;height:1.25px;margin:-.6px 0 0 -5.5px}
+.divider span::after{width:1.25px;height:11px;margin:-5.5px 0 0 -.6px}
+
+/* voices: continuous marquee, edges fade into the page */
+.marquee{position:relative;overflow:hidden;padding:12px 0 18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.mq-track{display:flex;gap:20px;width:max-content;animation:mq 48s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.qcard{flex:none;width:400px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;background:#fff;border-radius:24px;padding:28px;box-shadow:0 0 0 1px var(--line),0 18px 40px -30px rgba(30,20,90,.35)}
+.qcard blockquote{font:500 18px/27px var(--display);letter-spacing:-0.01em;color:var(--ink)}
+.qcard figcaption{display:flex;align-items:center;gap:12px}
+.qav{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--surface);color:#fff;font:600 14px/1 var(--display);letter-spacing:.02em;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line)}
+.qcard b{display:block;font:600 15px/20px var(--display);color:var(--ink)}
+.qcard small{display:block;font-size:13px;line-height:18px;color:var(--muted);margin-top:2px}
+.note{text-align:center;font-style:italic;font-size:14px;line-height:22px;color:var(--muted);margin-top:28px}
+
+/* goals: handwritten notes on paper, target icons below */
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px}
+.goal{display:flex;flex-direction:column;gap:36px}
+.note-paper{position:relative;min-height:220px;padding:44px 28px 28px;border-radius:4px;box-shadow:0 1px 1px rgba(0,0,0,.04),0 18px 30px -18px rgba(60,40,20,.35);background-image:repeating-linear-gradient(180deg,transparent 0 37px,rgba(15,15,15,.07) 37px 38px);background-position:0 40px;transition:transform .5s var(--ease)}
+.note-paper.n1{background-color:#FFF6DE;transform:rotate(-2deg)}
+.note-paper.n2{background-color:#E9F1FF;transform:rotate(1.2deg)}
+.note-paper.n3{background-color:#FFE6E6;transform:rotate(-1deg)}
+.goal:hover .note-paper{transform:rotate(0) translateY(-4px)}
+.note-paper::after{content:"";position:absolute;inset:0;border-radius:4px;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%,rgba(0,0,0,.025) 100%);pointer-events:none}
+.tape{position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(255,255,255,.62);box-shadow:0 1px 2px rgba(0,0,0,.06);transform:rotate(-3deg);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.note-paper p{position:relative;z-index:1;font:600 27px/38px var(--hand);color:#22222A}
+.goal-body{display:flex;flex-direction:column;gap:12px;padding:0 4px}
+.goal-body .tgt{width:34px;height:34px;color:#1F9D57}
+.goal-body p{font-size:15.5px;line-height:24px;color:var(--ink-2)}
+
+/* approach: pinned decision cards */
+.decisions{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:start;padding-top:18px}
+.dec{position:relative;background:#fff;border-radius:24px;padding:40px 16px 16px;box-shadow:0 0 0 1px var(--line),0 24px 44px -28px rgba(30,20,90,.35);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.dec:nth-child(odd){transform:rotate(-.8deg)}
+.dec:nth-child(even){transform:rotate(.8deg) translateY(10px)}
+.dec:hover{transform:rotate(0) translateY(-4px)}
+.pushpin{position:absolute;top:-12px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFB2B4 0 12%,#F0565B 30%,#B7262C 78%);box-shadow:0 6px 8px -3px rgba(120,10,10,.45),inset -2px -3px 4px rgba(0,0,0,.18)}
+.pushpin::after{content:"";position:absolute;left:4px;top:22px;width:18px;height:8px;border-radius:50%;background:rgba(15,15,15,.12);filter:blur(3px);z-index:-1}
+.dn{display:block;font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:var(--muted);margin:0 6px 12px}
+.dec-in{border-radius:16px;padding:20px 18px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 0 0 1px var(--tb)}
+.dec-in.t1{background:#FFFAEE;--tb:#F6E8C6}
+.dec-in.t2{background:#F3F0FF;--tb:#DCD3FF}
+.dec-in.t3{background:#FFF2F2;--tb:#F8D6D7}
+.dec-in.t4{background:#EEFAF4;--tb:#CBEEDC}
+.dec-in h3{font:600 19px/25px var(--display);letter-spacing:-0.02em}
+.dec-in p{font-size:15px;line-height:23px;color:var(--ink-2)}
+
+/* callouts: a soft tinted panel with a fading accent rule and a small label */
+.callout{position:relative;max-width:min(100%,52ch);padding:16px 20px 18px 22px;border-radius:16px;background:#F8F8FA;box-shadow:inset 0 0 0 1px rgba(15,15,15,.04)}
+.callout::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;border-radius:2px;background:linear-gradient(180deg,rgba(15,15,15,0),rgba(15,15,15,.14) 30%,rgba(15,15,15,.14) 70%,rgba(15,15,15,0))}
+.co-lab{display:inline-flex;align-items:center;gap:6px;font:600 11.5px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:8px}
+.co-lab::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.callout p{font-size:16px;line-height:26px;font-style:italic;color:var(--ink-2)}
+.center-block .callout{text-align:center;max-width:min(100%,58ch);padding:18px 26px 20px;background:#F8F8FA}
+.center-block .callout::before{display:none}
+.center-block .co-lab{justify-content:center}
+
+/* reflections: a pinned paper note on a lavender light band */
+.learn-band{position:relative;isolation:isolate;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(105,68,247,.05) 0 2px,rgba(105,68,247,0) 2px 44px,rgba(105,68,247,.16) 104px,rgba(105,68,247,.04) 106px 108px),linear-gradient(180deg,#F5F2FF 0%,#D8CEFF 100%)}
+.paper{position:relative;max-width:860px;margin:0 auto;background:#FDFDFE;border-radius:6px;padding:64px 64px 56px;transform:rotate(-.6deg);box-shadow:0 2px 2px rgba(20,10,60,.05),0 40px 70px -36px rgba(40,25,120,.5);background-image:radial-gradient(rgba(15,15,15,.035) 1px,transparent 1px);background-size:4px 4px}
+.paper .clip{position:absolute;top:-30px;left:42px;width:30px;height:76px;transform:rotate(-8deg);filter:drop-shadow(0 3px 2px rgba(0,0,0,.18))}
+.paper .eyebrow{margin-bottom:12px}
+.paper h2{margin-bottom:32px}
+.lessons{list-style:none;display:flex;flex-direction:column;gap:0}
+.lessons li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:22px 0;border-top:1px dashed var(--line-2);font-size:17px;line-height:28px;color:var(--ink-2)}
+.lessons li:first-child{border-top:0;padding-top:0}
+.lessons .ln{font:600 30px/30px var(--hand);color:var(--accent)}
+.lessons b{color:var(--ink);font-weight:600}
+.next{display:flex;justify-content:center;margin-top:56px}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.marquee{overflow-x:auto}.meta .live::after{animation:none;transform:scale(1.9);opacity:.18}}
+@media (max-width:1199px){.decisions{grid-template-columns:repeat(2,1fr);gap:40px 24px}}
+@media (max-width:900px){.goals{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+@media (max-width:767px){
+  .qcard{width:300px;padding:22px;border-radius:20px;gap:22px}
+  .qcard blockquote{font-size:16px;line-height:24px}
+  .mq-track{animation-duration:36s}
+  .note-paper{min-height:0;padding:38px 22px 22px}
+  .note-paper p{font-size:24px;line-height:34px}
+  .decisions{grid-template-columns:1fr;gap:32px}
+  .dec:nth-child(even){transform:rotate(.8deg)}
+  .paper{padding:48px 22px 32px;transform:none}
+  .paper .clip{left:22px}
+  .lessons li{grid-template-columns:36px 1fr;font-size:16px;line-height:26px}
+  .callout{padding:14px 16px 16px 18px}
+}
+
+/* phone mock: real screenshots */
+.ph .sc.shot{padding:0;background:#fff}
+.ph .sc.shot picture,.ph .sc.shot img{display:block;width:100%;height:100%}
+.ph .sc.shot img{object-fit:cover;object-position:50% 0}
+.ph .sc.shot::before{z-index:2}
+/* phone mock (illustrative screens) */
+.ph{position:relative;flex:none;width:236px;height:488px;border-radius:38px;background:#0F0F0F;padding:8px;box-shadow:0 34px 64px -28px rgba(20,10,60,.55)}
+.ph .sc{width:100%;height:100%;border-radius:31px;background:#fff;overflow:hidden;position:relative;font-size:11px;line-height:15px;padding:34px 14px 14px;display:flex;flex-direction:column;gap:9px;text-align:left}
+.ph .sc::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:66px;height:18px;border-radius:10px;background:#0F0F0F}
+.ph.tilt-l{transform:rotate(-4deg) translateY(24px)}
+.ph.tilt-r{transform:rotate(4deg) translateY(24px)}
+.ph.sm{width:200px;height:414px;border-radius:34px;padding:7px}
+.ph.sm .sc{border-radius:28px}
+.sc h6{font:600 15px/19px var(--display);letter-spacing:-0.02em}
+.sc h6.lg{font-size:19px;line-height:23px}
+.sc small{color:var(--muted);font-size:10px;line-height:14px}
+.sc .cta-b{margin-top:auto;background:var(--ink);color:#fff;border-radius:12px;padding:11px;text-align:center;font-weight:600}
+.sc .cta-b.acc{background:var(--accent)}
+.sc .cta-b.soft{background:var(--accent-soft);color:var(--accent-ink)}
+.sc .chip{align-self:flex-start;font:600 9px/1 var(--text);padding:5px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink)}
+.sc .chip.g{background:#E7F8EE;color:#13804A}
+.sc .row{display:flex;gap:6px}
+.sc .blk{border-radius:12px;background:var(--surface);padding:10px}
+.sc .bar{height:6px;border-radius:3px;background:var(--surface-2)}
+.sc .field{border-radius:10px;box-shadow:inset 0 0 0 1px var(--line-2);padding:9px 10px;color:var(--muted);display:flex;gap:8px}
+.sc .field b{color:var(--ink);font-weight:500}
+.sc .field.err{box-shadow:inset 0 0 0 1.5px var(--red);color:var(--ink)}
+.sc .err-t{color:var(--red);font-size:9.5px;margin-top:-4px}
+.sc .otp{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.sc .otp span{height:28px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line-2);display:grid;place-items:center;font:600 13px/1 var(--display)}
+.sc .otp span.f{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.sc .otp.bad span{box-shadow:inset 0 0 0 1.5px var(--red)}
+.sc .stories{display:flex;gap:7px}
+.sc .stories i{flex:1;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(160deg,var(--accent-2),var(--accent))}
+.sc .stories i:nth-child(2){background:linear-gradient(160deg,#FFD796,#FFBE4C)}
+.sc .stories i:nth-child(3){background:linear-gradient(160deg,#A7EBDD,#40C4AA)}
+.sc .stat2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sc .stat2 div{border-radius:10px;background:var(--surface);padding:8px}
+.sc .stat2 b{display:block;font:600 14px/18px var(--display)}
+.sc.story{background:linear-gradient(170deg,#7C5CFF 0%,#4F2BE0 100%);color:#fff}
+.sc.story small{color:rgba(255,255,255,.75)}
+.sc .prog{display:flex;gap:3px}
+.sc .prog i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.35)}
+.sc .prog i.on{background:#fff}
+.sc .opt{border-radius:10px;box-shadow:inset 0 0 0 1px var(--line-2);padding:10px;display:flex;justify-content:space-between;align-items:center}
+.sc .opt.on{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--accent-soft)}
+.sc .radio{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.sc .opt.on .radio{box-shadow:inset 0 0 0 4px var(--accent)}
+.sc .video{border-radius:14px;height:150px;background:linear-gradient(160deg,#2A2440,#0F0F0F);position:relative;display:grid;place-items:center}
+.sc .video::after{content:"";width:0;height:0;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.sc .video span{position:absolute;left:10px;bottom:9px;color:#fff;font-size:9.5px}
+.sc .agents{display:flex}
+.sc .agents i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-7px}
+.sc .agents i:first-child{margin-left:0}
+.sc .faq{border-bottom:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between}
+.sc .warn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#FFF1F1;color:var(--red);font:700 20px/1 var(--display);margin:24px auto 4px}
+.sc .center{text-align:center}
+
+@media (max-width:1199px){
+  .ctx{gap:48px}
+    .feat{gap:48px}
+}
+@media (max-width:900px){
+  .ctx{grid-template-columns:1fr}
+  .problems{grid-template-columns:1fr;margin-top:64px}
+  .problems .ph{order:-1;margin:0 auto}
+  .goals,.outcomes{grid-template-columns:1fr}
+    .flow{grid-template-columns:repeat(2,1fr)}
+  .feat,.feat.flip{grid-template-columns:1fr}
+  .feat.flip .feat-copy{order:0}
+  .feat + .feat{margin-top:88px}
+  .meta{grid-template-columns:repeat(2,auto);gap:24px 48px}
+  .stage.hero-stage .ph:nth-child(3){display:none}
+}
+@media (max-width:767px){
+  .cs-top{padding-top:96px}
+  .cs-hero{padding-top:28px;padding-bottom:40px}
+  section.cs{padding:80px 0}
+  .cs .head{margin-bottom:40px}
+  .prose p{font-size:16px;line-height:26px}
+  .figs{gap:28px 20px}
+  .fig b{font-size:36px;line-height:40px}
+  .fig span{font-size:14px;line-height:20px}
+          .flow{grid-template-columns:1fr;gap:40px}
+  .step .ph-wrap{height:400px}
+  .stage{border-radius:24px}
+  .stage.hero-stage{height:430px;gap:14px;padding-top:36px}
+  .stage.hero-stage .ph:nth-child(1){display:none}
+  .feat .stage,.wide{height:430px;padding-top:36px;gap:14px}
+  .wide .ph:nth-child(3){display:none}
+  .ph{width:196px;height:404px;border-radius:32px;padding:7px}
+  .ph .sc{border-radius:26px;padding-top:30px;font-size:10px;line-height:14px}
+  .ph.sm{width:168px;height:348px}
+  .feat-copy p{font-size:16px;line-height:26px}
+  .oc{padding:24px;border-radius:22px}
+  .oc .big{font-size:44px}
+    .meta{grid-template-columns:1fr 1fr;gap:20px 24px}
+}
+
+.qav picture,.qav img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* designer-supplied media fills the whole area and keeps its shape on every screen */
+.stage.media,.feat .stage.media{height:auto!important;padding:0!important;display:block;aspect-ratio:2240/1040;background:#F1EFF8}
+.stage.media video,.stage.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "z9rcissqsv");
+</script>
+<style>.ph .sc.slot{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px 18px;background:repeating-linear-gradient(135deg,#F4F2FB 0 10px,#fff 10px 20px);color:#6B6680;font:500 13px/19px Inter,system-ui,sans-serif}.sc.slot b{display:block;color:#17141F;font:600 15px/20px Onest,Inter,sans-serif;margin-bottom:8px}.step p b{color:var(--ink)}</style><style>
+.own{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:980px;margin:0 auto}
+.own-i{background:#fff;border-radius:20px;padding:22px 22px 24px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:8px}
+.own-i b{font:600 17px/23px var(--display);letter-spacing:-.01em;color:var(--ink)}
+.own-i span{font-size:15px;line-height:23px;color:var(--ink-2)}
+.checks{max-width:640px;margin:72px auto 0;padding:24px 28px;border-radius:20px;background:#F3FBF6;box-shadow:inset 0 0 0 1px #CBEEDC;text-align:left}
+.checks ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin:0;padding:0}
+.checks li{position:relative;padding-left:30px;font-size:16px;line-height:25px;color:var(--ink)}
+.checks li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#1F9D57;color:#fff;font:700 12px/20px Inter,sans-serif;text-align:center;margin-top:2px}
+.dec-in .tr{font-size:14px;line-height:21px;color:var(--ink-2);padding-top:10px;border-top:1px dashed rgba(0,0,0,.12)}
+.dec-in p b,.feat-copy p b{color:var(--ink);font-weight:600}
+.states{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1040px;margin:8px auto 0}
+.st-i{background:#F8F8FA;border-radius:18px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;text-align:center}
+.st-i b{font:600 15px/21px var(--display);color:var(--ink)}
+.st-i span{font-size:14px;line-height:21px;color:var(--ink-2)}
+.egs{display:flex;flex-direction:column;gap:72px;margin-top:64px}
+.eg-h{display:flex;align-items:baseline;gap:12px;margin-bottom:28px;justify-content:center}
+.eg-n{font:600 26px/1 var(--hand);color:var(--accent)}
+.eg-f{justify-content:center;grid-template-columns:repeat(auto-fit,minmax(260px,320px))!important}
+.why{max-width:760px;margin:56px auto 0;padding:26px 30px 28px;border-radius:22px;background:#F8F8FA;box-shadow:inset 0 0 0 1px rgba(15,15,15,.05);display:flex;flex-direction:column;gap:12px}
+.why p{font-size:16px;line-height:26px;color:var(--ink-2)}
+@media (max-width:900px){.own{grid-template-columns:1fr 1fr}.states{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.own,.states{grid-template-columns:1fr}.eg-f{grid-template-columns:1fr!important}}
+</style></head>
+<body>
+<header class="fnav has-back" id="nav">
+  <div class="fbar">
+    <a class="bk" href="../#work" aria-label="Back to home"><span class="bk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="bk-t"><span>Back to home</span></span></a>
+    <a class="brand" href="../" aria-label="Sijo M Peter, home"><svg viewBox="0 0 155 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sijo M Peter">
+<g clip-path="url(#clip0_1930_42939_14)">
+<path d="M26.091 66C22.0858 66 18.3095 65.2848 14.762 63.8544C11.2718 62.3667 8.23927 60.2783 5.6645 57.5891C3.14694 54.8999 1.25878 51.7243 0 48.0624L10.8999 43.1704C12.502 46.6606 14.7048 49.407 17.5085 51.4096C20.3693 53.4122 23.5163 54.4135 26.9493 54.4135C28.7802 54.4135 30.3537 54.1274 31.6697 53.5553C32.9857 52.9831 34.0156 52.2107 34.7594 51.238C35.5033 50.2081 35.8752 49.0065 35.8752 47.6333C35.8752 46.1456 35.4174 44.8869 34.502 43.857C33.5865 42.7698 32.156 41.9116 30.2107 41.2822L17.6801 37.1626C12.5878 35.5033 8.75423 33.1573 6.17945 30.1248C3.60468 27.0351 2.3173 23.3446 2.3173 19.0533C2.3173 15.277 3.23277 11.9584 5.06372 9.09753C6.95189 6.23667 9.55527 4.0052 12.8739 2.40312C16.2497 0.801042 20.1118 0 24.4603 0C28.2939 0 31.8414 0.657998 35.1027 1.97399C38.3641 3.28999 41.1678 5.14955 43.5137 7.55267C45.9168 9.95579 47.7191 12.8453 48.9207 16.2211L38.1066 21.1131C36.9051 18.1378 35.1027 15.8205 32.6996 14.1613C30.2965 12.4447 27.5501 11.5865 24.4603 11.5865C22.6866 11.5865 21.1131 11.8726 19.7399 12.4447C18.3667 13.0169 17.3082 13.8466 16.5644 14.9337C15.8205 15.9636 15.4486 17.1652 15.4486 18.5384C15.4486 20.026 15.935 21.342 16.9077 22.4863C17.8804 23.5735 19.3394 24.4317 21.2848 25.0611L33.5579 29.0091C38.7074 30.6684 42.541 32.9857 45.0585 35.961C47.6333 38.9363 48.9207 42.5696 48.9207 46.8609C48.9207 50.58 47.948 53.8986 46.0026 56.8167C44.0572 59.6775 41.368 61.9376 37.935 63.5969C34.5592 65.199 30.6112 66 26.091 66Z" fill="#0F0F0F"/>
+<path d="M51.7012 65.9987V53.5963H59.8959C62.5536 53.5963 64.6797 52.8581 66.2743 51.3816C67.928 49.846 68.7548 47.838 68.7548 45.3575V0H82.4861V44.7374C82.4861 48.9897 81.5707 52.7104 79.7398 55.8996C77.909 59.0888 75.2808 61.5693 71.8554 63.3411C68.489 65.1128 64.5025 65.9987 59.8959 65.9987H51.7012Z" fill="#0F0F0F"/>
+<path d="M51.6406 50.2178V0H65.3719V46.0096C65.3719 48.3337 63.4878 50.2178 61.1637 50.2178H51.6406Z" fill="#0F0F0F"/>
+<path d="M119.108 0C123.972 2.25141e-05 128.463 0.829983 132.583 2.48926C136.703 4.14855 140.279 6.46519 143.312 9.44043C146.401 12.4156 148.775 15.9061 150.435 19.9111C152.151 23.9163 153.01 28.2652 153.01 32.957C153.01 37.6488 152.151 41.9977 150.435 46.0029C150.36 46.178 150.281 46.3512 150.203 46.5244C149.34 46.3093 148.43 46.1992 147.471 46.1992C146.012 46.1992 144.665 46.4485 143.429 46.9463C142.193 47.444 141.111 48.1388 140.185 49.0312C139.275 49.9238 138.563 50.9713 138.048 52.1729C137.55 53.3743 137.301 54.6785 137.301 56.0859C137.301 57.4934 137.558 58.7985 138.073 60C138.146 60.1707 138.225 60.3381 138.306 60.5029C136.507 61.672 134.571 62.6753 132.497 63.5107C128.377 65.17 123.915 66 119.108 66C114.302 66 109.839 65.17 105.72 63.5107C101.6 61.8515 97.995 59.5348 94.9053 56.5596C91.8729 53.5272 89.4987 50.008 87.7822 46.0029C86.0657 41.9977 85.207 37.6488 85.207 32.957C85.207 28.2652 86.037 23.9163 87.6963 19.9111C89.4128 15.9061 91.7869 12.4156 94.8193 9.44043C97.909 6.46518 101.514 4.14854 105.634 2.48926C109.753 0.829983 114.245 0 119.108 0ZM119.108 12.0156C116.19 12.0156 113.473 12.5307 110.955 13.5605C108.495 14.5332 106.32 15.9634 104.432 17.8516C102.544 19.7397 101.085 21.9712 100.055 24.5459C99.0248 27.0634 98.5098 29.8673 98.5098 32.957C98.5098 36.0468 99.0248 38.8793 100.055 41.4541C101.085 44.0288 102.544 46.2603 104.432 48.1484C106.32 49.9794 108.495 51.4095 110.955 52.4395C113.473 53.4693 116.19 53.9844 119.108 53.9844C122.026 53.9844 124.715 53.4693 127.176 52.4395C129.693 51.4096 131.896 49.9793 133.784 48.1484C135.672 46.2604 137.131 44.0287 138.161 41.4541C139.191 38.8793 139.706 36.0468 139.706 32.957C139.706 29.8673 139.191 27.0634 138.161 24.5459C137.131 21.9713 135.672 19.7396 133.784 17.8516C131.896 15.9635 129.693 14.5332 127.176 13.5605C124.715 12.5307 122.026 12.0156 119.108 12.0156Z" fill="#0F0F0F"/>
+<path d="M147.471 63.3351C146.417 63.3351 145.438 63.1532 144.535 62.7894C143.632 62.4255 142.841 61.9174 142.164 61.265C141.499 60.6001 140.978 59.8285 140.602 58.9503C140.225 58.0721 140.037 57.1186 140.037 56.0898C140.037 55.061 140.219 54.1075 140.583 53.2293C140.959 52.3511 141.48 51.5858 142.145 50.9334C142.822 50.281 143.613 49.7729 144.516 49.409C145.419 49.0452 146.404 48.8633 147.471 48.8633C148.537 48.8633 149.522 49.0452 150.425 49.409C151.329 49.7729 152.113 50.281 152.778 50.9334C153.455 51.5858 153.976 52.3511 154.34 53.2293C154.716 54.1075 154.904 55.061 154.904 56.0898C154.904 57.1186 154.716 58.0721 154.34 58.9503C153.963 59.8285 153.436 60.6001 152.759 61.265C152.094 61.9174 151.31 62.4255 150.406 62.7894C149.503 63.1532 148.524 63.3351 147.471 63.3351Z" fill="#6944F7"/>
+</g>
+<defs>
+<clipPath id="clip0_1930_42939_14">
+<rect width="155" height="66" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</a>
+    <nav class="links" aria-label="Primary"><a href="../#work">Work</a><a href="../#about">About</a><a href="../#career">Career</a><a href="../assets/v2/Sijo_M_Peter_Senior_Product_Designer_Resume.pdf" download="Sijo_M_Peter_Senior_Product_Designer_Resume.pdf">Resume</a></nav>
+    <span class="btn-desk"><a class="btn btn-ink btn-sm" href="../#contact"><span class="bi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span><span class="bt"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span></a></span>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
+    <div class="mmenu" id="mmenu"><a class="l" href="../#work">Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="l" href="../#about">About <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="l" href="../#career">Career <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="l" href="../assets/v2/Sijo_M_Peter_Senior_Product_Designer_Resume.pdf" download="Sijo_M_Peter_Senior_Product_Designer_Resume.pdf">Resume <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="btn btn-ink" href="../#contact"><span class="bi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span><span class="bt"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span></a></div>
+  </div>
+</header>
+<main id="top">
+<div class="wrap cs-top"></div>
+<header class="wrap cs-hero">
+  <div class="tags rv"><span class="tag">Community &amp; Live Audio</span><span class="tag">iOS &amp; Android</span></div>
+  <h1 class="d1 rv" style="--d:.05s">Live trading talk, moved from Discord into the app</h1>
+  <p class="lede rv" style="--d:.1s">Traders were already hosting live discussions on Discord, with around 2,000 people listening. I brought those conversations into Marketfeed, so members could hear trading ideas and take part without leaving the app</p>
+  <dl class="meta rv" style="--d:.15s">
+    <div><dt>Role</dt><dd>Senior Product Designer</dd></div>
+    <div><dt>Platform</dt><dd>iOS &amp; Android</dd></div>
+    <div><dt>Status</dt><dd><span class="live" aria-hidden="true"></span>Shipped</dd></div>
+    <div><dt>Year</dt><dd>2024</dd></div>
+  </dl>
+</header>
+<div class="wrap rv"><div class="stage hero-stage"><div class="ph tilt-l"><div class="sc shot"><img src="../assets/ar/hero-live.webp" alt="Community page showing a live room and a Join Audio Room button" width="660" height="1416" loading="lazy" decoding="async"></div></div><div class="ph "><div class="sc shot"><img src="../assets/ar/hero-room.webp" alt="A live room with speakers and listeners" width="660" height="1416" loading="lazy" decoding="async"></div></div><div class="ph tilt-r"><div class="sc shot"><img src="../assets/ar/hero-host.webp" alt="Host panel with hand raise requests, room type and moderation" width="660" height="1416" loading="lazy" decoding="async"></div></div></div></div>
+
+<section data-cs="ownership" class="cs">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>My role<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg></span><h2 class="d2 rv">I owned the experience, from joining a room to running one</h2><p class="lede rv">I designed Audio Rooms end to end: the member experience, the moderation tools and the admin side. I worked closely with the product manager and developers to fit the design to product needs and technical limits</p></div>
+    <div class="own">
+      <div class="own-i rv"><b>Member experience</b><span>Finding, joining, listening and speaking in a room</span></div>
+      <div class="own-i rv"><b>Moderation</b><span>Speaking requests, mute controls, reports and member actions</span></div>
+      <div class="own-i rv"><b>Admin</b><span>Scheduling and editing events, agendas, members and host transfer</span></div>
+      <div class="own-i rv"><b>Product decisions</b><span>Room types and the two ways to speak</span></div>
+      <div class="own-i rv"><b>Collaboration</b><span>Worked with the PM and developers on scope and technical limits</span></div>
+      <div class="own-i rv"><b>Delivery</b><span>Every screen and state, through to launch on iOS and Android</span></div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="divider" aria-hidden="true"><span></span></div></div>
+<section data-cs="context" class="cs" id="context">
+  <div class="wrap">
+    <div class="ctx">
+      <div>
+        <div class="head left"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>Context</span><h2 class="d2 rv">People were already listening. The talk just lived somewhere else</h2></div>
+        <div class="prose rv">
+          <p>Marketfeed started as the community of a trading YouTube creator. Before Audio Rooms, traders hosted live discussions on Discord, and around 2,000 people listened to hear trading ideas straight from them</p>
+          <p>So we did not need to invent a new habit. The format already worked. The trade ideas lived in Marketfeed, but the talk about them happened on Discord</p>
+          <p>Our job was to bring that existing habit into Marketfeed, where we could manage speakers, listeners and planned sessions ourselves</p>
+        </div>
+      </div>
+      <div class="figs">
+        <div class="fig rv"><b>~2,000</b><span>People listening live on Discord</span></div>
+        <div class="fig rv" style="--d:.06s"><b>2 apps</b><span>One for the trade idea, one for the talk about it</span></div>
+        <div class="fig rv" style="--d:.12s"><b>No</b><span>Control over who speaks, or when</span></div>
+        <div class="fig rv" style="--d:.18s"><b>Little</b><span>Visibility into who listened and for how long</span></div>
+      </div>
+    </div>
+    <div class="problems">
+      <div class="col">
+        <div class="pcard rv"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3 class="h4">Two apps split one conversation</h3><p>The trade idea was in Marketfeed. The talk about it was on Discord. Every switch during a live market was a chance to drop off</p></div>
+        <div class="pcard rv"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l3 3-3 3"/></svg></span><h3 class="h4">Members could easily leave</h3><p>Discord is full of other trading groups. Every time we sent members there, they were one tap away from another community</p></div>
+      </div>
+      <div class="ph "><div class="sc slot"><span><b>Discord, before</b>Screenshot of the old Discord audio room, to be added</span></div></div>
+      <div class="col">
+        <div class="pcard rv"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17L17 7"/><circle cx="5" cy="19" r="2"/></svg></span><h3 class="h4">We couldn't manage the room</h3><p>Discord gave us plain voice channels. We couldn't choose who speaks, link a room to a trader, or plan it as an event</p></div>
+        <div class="pcard rv"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 3-3"/><path d="M18 8l3-3M21 9V5h-4"/></svg></span><h3 class="h4">We couldn't see who was listening</h3><p>We had little visibility into who listened, for how long, or what they did next. Reports and blocks were not linked to our members' accounts</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="divider" aria-hidden="true"><span></span></div></div>
+<section data-cs="goals" class="cs">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>Goals<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg></span><h2 class="d2 rv">What we needed to fix</h2><p class="lede rv">People already liked these rooms. We needed to move them into Marketfeed and make them easier to join, manage and plan for</p></div>
+    <div class="goals">
+      <div class="goal rv"><div class="note-paper n1"><span class="tape" aria-hidden="true"></span><p>“How do we keep members in one app?”</p></div><div class="goal-body"><svg class="tgt" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="15" cy="17" r="11" stroke="currentColor" stroke-width="2.6"/><circle cx="15" cy="17" r="6" stroke="currentColor" stroke-width="2.6"/><circle cx="15" cy="17" r="2" fill="currentColor"/><path d="M15 17L26 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M22.5 5.5L26 6l.5 3.5M26 6l3-1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 class="h4">Bring live discussions into Marketfeed</h3><p>Put live rooms inside the trader's community, right next to the trade ideas they talk about</p></div></div>
+      <div class="goal rv" style="--d:.06s"><div class="note-paper n2"><span class="tape" aria-hidden="true"></span><p>“How do many people share one room without talking over each other?”</p></div><div class="goal-body"><svg class="tgt" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="15" cy="17" r="11" stroke="currentColor" stroke-width="2.6"/><circle cx="15" cy="17" r="6" stroke="currentColor" stroke-width="2.6"/><circle cx="15" cy="17" r="2" fill="currentColor"/><path d="M15 17L26 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M22.5 5.5L26 6l.5 3.5M26 6l3-1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 class="h4">Make it easy to listen and speak</h3><p>Make it clear who can speak and when, so a big room stays calm and every voice can be heard</p></div></div>
+      <div class="goal rv" style="--d:.12s"><div class="note-paper n3"><span class="tape" aria-hidden="true"></span><p>“How do people know when to show up?”</p></div><div class="goal-body"><svg class="tgt" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="15" cy="17" r="11" stroke="currentColor" stroke-width="2.6"/><circle cx="15" cy="17" r="6" stroke="currentColor" stroke-width="2.6"/><circle cx="15" cy="17" r="2" fill="currentColor"/><path d="M15 17L26 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M22.5 5.5L26 6l.5 3.5M26 6l3-1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 class="h4">Let members plan ahead</h3><p>Let hosts schedule rooms, and remind members so they join on time</p></div></div>
+    </div>
+    <div class="checks rv">
+      <span class="co-lab">How we would know it worked</span>
+      <ul>
+        <li>Members can join a live discussion without leaving Marketfeed</li>
+        <li>Hosts and moderators can manage who speaks</li>
+        <li>Members can find upcoming rooms and come back on time</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section data-cs="roles" class="cs">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>Who it is for<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg></span><h2 class="d2 rv">Three roles. One live conversation</h2><p class="lede rv">Each role sees the same room in a different way. All three had to fit together</p></div>
+    <div class="flow">
+      <div class="step rv" style="--d:0s"><span class="n">01</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/panel.webp" alt="Listener view of a live room" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p><b>Listener</b><br>Listens, raises a hand and joins the conversation</p></div>
+      <div class="step rv" style="--d:0.06s"><span class="n">02</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/waiting.webp" alt="Hand raise requests with Approve and Decline" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p><b>Moderator</b><br>Manages speaking requests and keeps the room in order: approves, mutes and removes</p></div>
+      <div class="step rv" style="--d:0.12s"><span class="n">03</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/create-sheet.webp" alt="Create event sheet for the host" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p><b>Host</b><br>Starts or schedules the room, sets the topic, guides the discussion and ends it</p></div>
+    </div>
+  </div>
+</section>
+
+<section data-cs="approach" class="cs alt">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>Approach<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg></span><h2 class="d2 rv">Four decisions shaped the experience</h2><p class="lede rv">Before drawing screens, we settled four decisions. Each one came with a trade-off</p></div>
+    <div class="decisions">
+      <div class="dec rv"><span class="pushpin" aria-hidden="true"></span><span class="dn">01</span><div class="dec-in t1"><h3>Keep conversations where members already are</h3><p>The live room appears inside the trading community, right next to the discussions that bring members there</p><p class="tr"><b>Trade-off:</b> a separate Audio tab would be one more place to check. Rooms in the community show up on their own</p></div></div>
+      <div class="dec rv" style="--d:0.06s"><span class="pushpin" aria-hidden="true"></span><span class="dn">02</span><div class="dec-in t2"><h3>Give hosts two ways to run a room</h3><p><b>Who can speak?</b> A Live Room lets hosts choose who can speak. An Open Room lets everyone take part</p><p class="tr"><b>Trade-off:</b> one room type is simpler, but it is either too strict for a small chat or too noisy for a big one</p></div></div>
+      <div class="dec rv" style="--d:0.12s"><span class="pushpin" aria-hidden="true"></span><span class="dn">03</span><div class="dec-in t3"><h3>Make speaking simple and controlled</h3><p><b>How do you speak?</b> Raise a hand in a Live Room. Hold a button to talk in an Open Room</p><p class="tr"><b>Trade-off:</b> raising a hand means a short wait, and holding means one hand on the button. In return, no mic is left on by mistake</p></div></div>
+      <div class="dec rv" style="--d:0.18s"><span class="pushpin" aria-hidden="true"></span><span class="dn">04</span><div class="dec-in t4"><h3>Let members plan ahead</h3><p>Hosts can schedule rooms, while members can set reminders and add them to their calendars</p><p class="tr"><b>Trade-off:</b> hosts have to plan ahead. In return, members no longer need to be online by chance</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section data-cs="flow" class="cs">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>The listener’s journey<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg></span><h2 class="d2 rv">How a listener joins the conversation</h2><p class="lede rv">Six steps take a member from seeing a live room to speaking in it, without leaving the app</p></div>
+    <div class="flow">
+      <div class="step rv" style="--d:0s"><span class="n">01</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/hero-live.webp" alt="Live badge on the community page" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p>A LIVE badge shows when a room is active and how many people are listening</p></div>
+      <div class="step rv" style="--d:0.06s"><span class="n">02</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/joined.webp" alt="Green bar while browsing" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p>Tap Join. A green bar stays visible while you browse</p></div>
+      <div class="step rv" style="--d:0.12s"><span class="n">03</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/panel.webp" alt="Listener view with the Raise Hand button" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p>See who is speaking and who is listening. Want to talk? Raise your hand</p></div>
+      <div class="step rv" style="--d:0.18s"><span class="n">04</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/waiting.webp" alt="Hand raise requests seen by the host" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p>Your request reaches the host and moderators. They approve or decline it</p></div>
+      <div class="step rv" style="--d:0.24s"><span class="n">05</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/accepted.webp" alt="Accepted as a speaker" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p>Once approved, you can join the conversation</p></div>
+      <div class="step rv" style="--d:0.3s"><span class="n">06</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/muted.webp" alt="Muted speaker" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p>Mute your microphone or leave the room whenever you want</p></div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="divider" aria-hidden="true"><span></span></div></div>
+<section class="cs"><div class="wrap"><div class="center-block"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>Before and after<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg></span><h2 class="d2 rv">Making live discussions easy to use</h2><p class="lede rv">The goal was not to copy a Discord voice channel. Members needed to find live rooms, keep listening while they browse, ask to speak and hear about upcoming sessions, all inside Marketfeed</p><div class="callout rv"><span class="co-lab">Before → After</span><p>Before: the talk happened in a separate app. After: the room sits in the community, and a green bar keeps it with you while you browse</p></div></div><div class="stage hero-stage rv"><div class="ph tilt-l"><div class="sc slot"><span><b>Before: Discord</b>Screenshot of the old Discord audio room, to be added</span></div></div><div class="ph "><div class="sc shot"><img src="../assets/ar/hero-live.webp" alt="After: the live room inside the community" width="660" height="1416" loading="lazy" decoding="async"></div></div><div class="ph tilt-r"><div class="sc shot"><img src="../assets/ar/joined.webp" alt="After: listening while browsing trade ideas" width="660" height="1416" loading="lazy" decoding="async"></div></div></div></div></section>
+<section data-cs="design_decisions" class="cs">
+  <div class="wrap">
+    <div class="feat"><div class="feat-copy"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>Where it lives</span><h2 class="d2 rv">The room is inside the community</h2><p class="rv">Members already visited community pages to follow trading ideas. Placing live rooms there made discussions easier to discover, without asking them to visit another section</p><div class="callout rv"><span class="co-lab">Why this matters</span><p>People do not have to look for the room. It appears where they already are</p></div></div><div class="stage rv"><div class="ph "><div class="sc shot"><img src="../assets/ar/hero-live.webp" alt="Community page with a live room" width="660" height="1416" loading="lazy" decoding="async"></div></div></div></div>
+    <div class="feat flip"><div class="feat-copy"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>Listen while you browse</span><h2 class="d2 rv">Keep listening while you browse</h2><p class="rv">After joining a room, a green bar stays visible at the top of the app. Members can continue browsing trading ideas and return to the live conversation with one tap</p><div class="callout rv"><span class="co-lab">Why this matters</span><p>Listening and acting happen in one app. You hear the reason while the trade card is on your screen</p></div></div><div class="stage rv"><div class="ph tilt-l"><div class="sc shot"><img src="../assets/ar/joined.webp" alt="Green talking bar over trade ideas" width="660" height="1416" loading="lazy" decoding="async"></div></div><div class="ph tilt-r"><div class="sc shot"><img src="../assets/ar/hero-room.webp" alt="The room itself" width="660" height="1416" loading="lazy" decoding="async"></div></div></div></div>
+    <div class="feat"><div class="feat-copy"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>Who can speak · Room types</span><h2 class="d2 rv">Hosts can choose who gets to speak</h2><p class="rv">Some sessions need a host to guide the talk. Others work better when everyone can join in. <b>Live Room:</b> only selected speakers can talk. <b>Open Room:</b> everyone can join the conversation</p><div class="callout rv"><span class="co-lab">The decision</span><p>Not every discussion needs the same level of control. Hosts choose the room type before going live</p></div></div><div class="stage rv"><div class="ph "><div class="sc shot"><img src="../assets/ar/start-sheet.webp" alt="Choosing Live Room or Open Room" width="660" height="1416" loading="lazy" decoding="async"></div></div></div></div>
+    <div class="feat flip"><div class="feat-copy"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>How you speak · Live Room</span><h2 class="d2 rv">Raise your hand before you speak</h2><p class="rv">In a Live Room, members raise their hand and wait for the host or a moderator to approve the request. Once approved, they join the discussion as a speaker</p><div class="callout rv"><span class="co-lab">Why this matters</span><p>Unlike a video call, members cannot see a speaking queue. A clear request and approval flow shows everyone whose turn it is to speak</p></div></div><div class="stage rv"><div class="ph tilt-l"><div class="sc shot"><img src="../assets/ar/waiting.webp" alt="Host sees hand raise requests" width="660" height="1416" loading="lazy" decoding="async"></div></div><div class="ph tilt-r"><div class="sc shot"><img src="../assets/ar/accepted.webp" alt="Accepted as speaker" width="660" height="1416" loading="lazy" decoding="async"></div></div></div></div>
+    <div class="feat"><div class="feat-copy"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>How you speak · Open Room</span><h2 class="d2 rv">Your mic is only on while you hold it</h2><p class="rv">In an Open Room, members can speak without waiting for approval. They only need to hold the talk button while speaking. Releasing it automatically mutes the microphone</p><div class="callout rv"><span class="co-lab">The decision</span><p>With many people in one room, an open microphone can interrupt the conversation. Hold to talk keeps the microphone on only while someone is speaking</p></div></div><div class="stage rv"><div class="ph "><div class="sc shot"><img src="../assets/ar/ptt-hold.webp" alt="Holding the button to talk" width="660" height="1416" loading="lazy" decoding="async"></div></div></div></div>
+    <div class="feat flip"><div class="feat-copy"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>Plan ahead</span><h2 class="d2 rv">Members can plan ahead for live discussions</h2><p class="rv">Hosts can schedule a room with a topic, date and time. Members can set a reminder or add the event to their calendar. When the room goes live, a notification brings them back into the discussion</p><div class="callout rv"><span class="co-lab">Why this matters</span><p>On Discord, people found a room only if they happened to be online. A reminder that opens the right room brings them back on time</p></div></div><div class="stage rv"><div class="ph tilt-l"><div class="sc shot"><img src="../assets/ar/notify-on.webp" alt="Event with calendar and reminder on" width="660" height="1416" loading="lazy" decoding="async"></div></div><div class="ph tilt-r"><div class="sc shot"><img src="../assets/ar/scheduled-ok.webp" alt="Event scheduled successfully" width="660" height="1416" loading="lazy" decoding="async"></div></div></div></div>
+  </div>
+</section>
+<section class="cs"><div class="wrap"><div class="center-block"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>The other side of the mic<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg></span><h2 class="d2 rv">Hosts need control when a room gets busy</h2><p class="lede rv">In a busy room, speaking requests and member reports can arrive at the same time, in the middle of the talk. So one panel holds hand-raise requests, the room type, room rules, reported users and blocked users. The host can also change the topic and end the room. Outside the room, hosts schedule and edit events, manage agendas and members, and hand the room to another host</p><div class="callout rv"><span class="co-lab">Why this matters</span><p>Hosts need to manage speaking requests and member reports without leaving the live conversation. We kept these controls together in one place so they could respond quickly</p></div></div><div class="stage hero-stage rv"><div class="ph tilt-l"><div class="sc shot"><img src="../assets/ar/hero-host.webp" alt="Host panel with requests and reports" width="660" height="1416" loading="lazy" decoding="async"></div></div><div class="ph "><div class="sc shot"><img src="../assets/ar/edit-subject.webp" alt="Editing the room topic" width="660" height="1416" loading="lazy" decoding="async"></div></div><div class="ph tilt-r"><div class="sc shot"><img src="../assets/ar/end-room.webp" alt="Ending the room" width="660" height="1416" loading="lazy" decoding="async"></div></div></div></div></section>
+<section data-cs="sound" class="cs">
+  <div class="wrap">
+    <div class="center-block"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>Designing for sound<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg></span><h2 class="d2 rv">When you can't see sound, show what's happening</h2><p class="lede rv">Audio rooms give no visual feedback by default. This was my first audio product, so I designed clear on-screen states. Members can see who is speaking, who is muted and when their own mic is on</p><div class="callout rv"><span class="co-lab">What I learned</span><p>Every important audio action needs a visible response</p></div></div>
+    <div class="stage hero-stage rv"><div class="ph tilt-l"><div class="sc shot"><img src="../assets/ar/speaking.webp" alt="Your mic is on, with Leave Audio" width="660" height="1416" loading="lazy" decoding="async"></div></div><div class="ph "><div class="sc shot"><img src="../assets/ar/muted.webp" alt="A muted speaker" width="660" height="1416" loading="lazy" decoding="async"></div></div><div class="ph tilt-r"><div class="sc shot"><img src="../assets/ar/ptt-hold.webp" alt="Holding the button to talk" width="660" height="1416" loading="lazy" decoding="async"></div></div></div>
+    <div class="states">
+      <div class="st-i rv"><b>Who is talking</b><span>A ring lights up around the person speaking</span></div>
+      <div class="st-i rv"><b>Who is muted</b><span>A muted badge sits on every silent speaker</span></div>
+      <div class="st-i rv"><b>Your mic is on</b><span>A timer runs while you speak, so you never forget</span></div>
+      <div class="st-i rv"><b>Hold to talk</b><span>The button changes while held, and the mic turns off on release</span></div>
+    </div>
+  </div>
+</section>
+<section data-cs="happy_path" class="cs alt">
+  <div class="wrap">
+    <div class="center-block"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>Edge cases<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg></span><h2 class="d2 rv">Designing for when things break</h2><p class="lede rv">Live rooms go wrong in many small ways. Each case tells the member what happened and what they can do next</p><div class="callout rv"><span class="co-lab">The rule</span><p>Nothing quietly disappears. If something changes, the screen says so</p></div></div>
+    <div class="egs">
+      <div class="eg"><div class="eg-h rv"><span class="eg-n">01</span><h3 class="h4">When something stops working</h3></div><div class="flow eg-f"><div class="step rv" style="--d:0s"><span class="n">01</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/mic-denied.webp" alt="Microphone access required, with Open Settings" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p><b>Microphone blocked.</b> A clear message with one way out: Open Settings. You can still listen meanwhile</p></div><div class="step rv" style="--d:0.06s"><span class="n">02</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/reconnecting.webp" alt="Connection lost over the room, with Try Again" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p><b>Internet drops.</b> The room says the connection was lost, with one tap to Try Again and rejoin</p></div></div></div>
+      <div class="eg"><div class="eg-h rv"><span class="eg-n">02</span><h3 class="h4">When the room changes</h3></div><div class="flow eg-f"><div class="step rv" style="--d:0s"><span class="n">03</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/room-ended.webp" alt="Audio room ended summary" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p><b>The room ends.</b> Instead of going silent, a sheet says it ended, with how long it ran and how many joined</p></div><div class="step rv" style="--d:0.06s"><span class="n">04</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/overlap-admin.webp" alt="Overlapping event warning for the host" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p><b>Starting a planned event during a live room.</b> The host is warned that the current topic will be replaced</p></div><div class="step rv" style="--d:0.12s"><span class="n">05</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/overlap-user.webp" alt="New event started notice for the listener" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p><b>The topic changes while you listen.</b> A sheet shows the new event, so nobody is confused</p></div></div></div>
+      <div class="eg"><div class="eg-h rv"><span class="eg-n">03</span><h3 class="h4">When nothing is planned</h3></div><div class="flow eg-f"><div class="step rv" style="--d:0s"><span class="n">06</span><div class="ph-wrap"><div class="ph sm "><div class="sc shot"><img src="../assets/ar/empty.webp" alt="No scheduled events empty state" width="660" height="1416" loading="lazy" decoding="async"></div></div></div><p><b>No upcoming events.</b> The screen says so, with one clear action: Schedule an Event</p></div></div></div>
+    </div>
+  </div>
+</section>
+<section data-cs="outcome" class="cs">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>Outcome<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg></span><h2 class="d2 rv">Live discussions moved into Marketfeed</h2><p class="lede rv">We brought the community's live discussions from Discord into Marketfeed. Members could now follow a trading idea and hear the talk about it in the same app. Listeners, hosts and moderators all worked in one product, and the feature stayed live for around 18 months</p></div>
+    <div class="outcomes">
+      <div class="oc rv"><div class="big">~2,000</div><h3>Listeners moved into the app</h3><p>The Discord audience came with us, and user numbers held after the move</p></div>
+      <div class="oc rv" style="--d:.06s"><div class="big">1 tap</div><h3>From idea or reminder to the room</h3><p>Join from the community page, or straight from a notification. Before, members had to leave the app for Discord</p></div>
+      <div class="oc rv" style="--d:.12s"><div class="big">18 months</div><h3>Live in the product</h3><p>On iOS and Android from 2024, until Marketfeed moved to automated trading</p></div>
+    </div>
+    <div class="why rv">
+      <span class="co-lab">Why Audio Rooms ended, after about 18 months</span>
+      <p>Marketfeed was built as communities. Each one was led by a trader, for a style like daily swing trades, weekly options or option buying. The trader shared ideas and traded live, and members listened and placed the same trades by hand. Audio Rooms filled that gap between the trader and the members</p>
+      <p>Then the product changed direction. Each trader's way of trading became an automated strategy. Members now subscribe to a strategy, and its trades run in their account on their own. The separate communities became one</p>
+      <p>With trades running automatically, members no longer needed to hear a trader live to act. The feature did not fail, and it was not about cost. The product it served had changed</p>
+    </div>
+  </div>
+</section>
+
+<section data-cs="reflections" class="cs learn-band">
+  <div class="wrap">
+    <div class="paper rv"><svg class="clip" viewBox="0 0 40 96" fill="none" aria-hidden="true"><path d="M27 30V14a9 9 0 00-18 0v58a12 12 0 0024 0V24" stroke="url(#clipg)" stroke-width="4.2" stroke-linecap="round"/><defs><linearGradient id="clipg" x1="0" y1="0" x2="40" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#C9CBD6"/><stop offset=".5" stop-color="#8E91A3"/><stop offset="1" stop-color="#C9CBD6"/></linearGradient></defs></svg>
+      <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>Takeaways</span>
+      <h2 class="d2">What I learned from building Audio Rooms</h2>
+      <ol class="lessons">
+        <li><span class="ln">01</span><div><b>Start with what people already do:</b> The rooms worked because people already used them on Discord. I did not have to sell a new habit, only give it a better home</div></li>
+        <li><span class="ln">02</span><div><b>Design for every role, not just the listener:</b> Listener, moderator and host each needed their own flow, and all three meet in the same live moment</div></li>
+        <li><span class="ln">03</span><div><b>Every audio action needs visible feedback:</b> This was my first audio product. Talking, muted, waiting: each state needed something you can see</div></li>
+        <li><span class="ln">04</span><div><b>A useful feature doesn't have to last forever:</b> The product later moved to automated trading, which changed how members used the platform. It taught me that a feature can do its job well without staying forever</div></li>
+      </ol>
+    </div>
+    <div class="next rv"><a class="btn btn-ink back" href="../#work"><span class="bi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></span><span class="bt"><span>Back to all work</span><span aria-hidden="true">Back to all work</span></span></a></div>
+  </div>
+</section>
+</main>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="cta-top">
+      <h2 class="cta rv" aria-label="Let's design, build and ship products people love">Let's <span class="h" id="rot" aria-hidden="true"><span class="wd on">design</span><span class="wd">build</span><span class="wd">ship</span></span><br>products people love</h2>
+      <span class="rv dl" style="--d:.1s"><a download="Sijo_M_Peter_Senior_Product_Designer_Resume.pdf" class="btn btn-ink v" href="../assets/v2/Sijo_M_Peter_Senior_Product_Designer_Resume.pdf"><span class="bi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></span><span class="bt"><span>Download resume</span><span aria-hidden="true">Download resume</span></span></a></span>
+    </div>
+    <div class="reach rv" style="--d:.06s">
+      <div class="cell">
+        <span class="col-l">Email</span>
+        <button class="ct ct-mail" type="button" data-copy="sijompeter@gmail.com" aria-label="Copy email address sijompeter@gmail.com">sijompeter@gmail.com</button>
+        <span class="ct-note" data-touch="Tap to copy" aria-live="polite"></span>
+      </div>
+      <div class="cell">
+        <span class="col-l">WhatsApp</span>
+        <a class="ct ct-wa" href="https://api.whatsapp.com/send?phone=919447784143&amp;text=Hi%20Sijo%20%F0%9F%91%8B%F0%9F%8F%BB%0AReaching%20out%20for%20a%20quick%20chat%2C%0AAre%20you%20open%20to%20new%20opportunities%3F" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, +91 94477 84143">+91 94477 84143</a>
+        <span class="ct-note" data-touch="Tap to chat"></span>
+      </div>
+      <div class="cell">
+        <span class="col-l">Elsewhere</span>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/sijompeter" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M3.88669 20.1346V11.7858H6.48719H9.0877V20.1346V28.4834H6.48719H3.88669V20.1346ZM12.3342 20.1399V11.7858H14.8188H17.3033L17.3078 12.407C17.3103 12.7487 17.3215 13.2668 17.3327 13.5583L17.353 14.0884L17.598 13.7298C18.3902 12.5706 19.5784 11.8074 21.0964 11.4828C21.4285 11.4118 21.5386 11.405 22.3387 11.4065C23.3493 11.4084 23.7667 11.4489 24.376 11.6039C25.3934 11.8629 26.1591 12.2886 26.7903 12.9462C27.1527 13.3239 27.3976 13.68 27.6524 14.2C28.0059 14.9216 28.2896 16.0009 28.4023 17.0535C28.4367 17.3751 28.4943 23.0788 28.4982 26.5536L28.5004 28.4834H25.9384H23.3765L23.3545 26.8683C23.3425 25.98 23.3321 24.2991 23.3315 23.1329C23.3302 20.6002 23.2876 18.7866 23.2191 18.3456C23.076 17.4237 22.7279 16.7615 22.1794 16.3682C21.7136 16.0342 21.3462 15.9479 20.4836 15.9698C19.9906 15.9824 19.8192 15.9996 19.6075 16.0578C18.6057 16.3333 18.0168 17.0128 17.6968 18.2628C17.6594 18.4085 17.6151 18.6545 17.5982 18.8094C17.5813 18.9643 17.5535 21.1911 17.5365 23.7579C17.5194 26.3247 17.5006 28.4297 17.4946 28.4357C17.4886 28.4417 16.325 28.4573 14.9089 28.4703L12.3342 28.4939L12.3342 20.1399ZM6.05783 9.46302C5.10166 9.32371 4.24185 8.68952 3.80451 7.80101C3.11357 6.39726 3.63622 4.6792 4.98983 3.90469C5.47739 3.62571 5.93791 3.50302 6.49408 3.50391C7.15424 3.50497 7.72401 3.69091 8.24601 4.07562C8.99256 4.62584 9.42986 5.43675 9.47384 6.35252C9.51242 7.15572 9.22527 7.93006 8.66029 8.54639C8.02258 9.24206 7.00389 9.60086 6.05783 9.46302Z" fill="currentColor"/>
+</svg>
+</a>
+          <a href="https://medium.com/@sijompeter" target="_blank" rel="noopener" aria-label="Medium" title="Medium"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g clip-path="url(#clip0_1777_927_16)">
+<path d="M26.386 0H5.61403C2.51349 0 0 2.51349 0 5.61403V26.386C0 29.4865 2.51349 32 5.61403 32H26.386C29.4865 32 32 29.4865 32 26.386V5.61403C32 2.51349 29.4865 0 26.386 0Z" fill="currentColor"/>
+<path d="M31.9996 22.0246V24.9308C31.8171 24.9485 31.6296 24.9575 31.4371 24.9575C28.0015 24.9575 26.0672 22.0958 25.9838 18.5151C25.9814 18.3767 25.9823 18.2391 25.9854 18.1025C25.9872 18.0173 25.9906 17.9323 25.9949 17.8477C25.9971 17.8025 25.9992 17.76 26.0026 17.7126C26.006 17.6652 26.0094 17.6178 26.0134 17.5705C26.1371 15.9895 26.646 14.5827 27.4861 13.5417C28.0079 12.8955 28.635 12.4032 29.3461 12.074C29.9707 11.7595 30.8486 11.5859 31.5642 11.5859H31.5952C31.7308 11.5859 31.8655 11.5905 31.9996 11.5994V12.399C31.8574 12.36 31.7052 12.3391 31.5433 12.3364C30.096 12.3663 29.2335 14.0999 29.1261 16.5018H31.9996V17.1788H29.0612L29.0602 17.1794C28.9278 19.5197 30.2087 21.4975 31.9996 22.0246Z" class="knock"/>
+<path d="M26.1286 7.64625L26.1538 7.64072V7.44531H21.0004L16.2153 18.6918L11.4303 7.44531H5.87684V7.64072L5.90178 7.64625C6.84241 7.85856 7.31997 8.17519 7.31997 9.31706V22.6852C7.31997 23.8271 6.84056 24.1437 5.89994 24.356L5.875 24.3616V24.5576H9.64281V24.3622L9.61791 24.3567C8.67725 24.1443 8.19969 23.8277 8.19969 22.6858V10.0925L14.3467 24.5576H14.6953L21.0213 9.68909V23.016C20.9407 23.9179 20.4675 24.1963 19.6158 24.3887L19.5905 24.3945V24.5884H26.1538V24.3945L26.1286 24.3887C25.276 24.1963 24.7913 23.9179 24.7107 23.016L24.7064 9.31706H24.7107C24.7107 8.17519 25.1882 7.85856 26.1286 7.64625Z" class="knock"/>
+</g>
+<defs>
+<clipPath id="clip0_1777_927_16">
+<rect width="32" height="32" class="knock"/>
+</clipPath>
+</defs>
+</svg>
+</a>
+          <a href="https://dribbble.com/sijompeter" target="_blank" rel="noopener" aria-label="Dribbble" title="Dribbble"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M30.0771 13.0254C29.8846 12.0968 29.6015 11.1907 29.2277 10.3073C28.8653 9.44659 28.4123 8.63115 27.8913 7.86102C27.3703 7.09089 26.7814 6.3887 26.1359 5.73183C25.479 5.07495 24.7542 4.4747 24.0067 3.97638C23.2365 3.4554 22.3985 3.00238 21.5604 2.63997C20.6883 2.26623 19.7823 1.98309 18.8423 1.79056C17.8909 1.59802 16.9169 1.49609 15.9316 1.49609C14.9463 1.49609 13.9723 1.59802 13.021 1.79056C12.0923 1.98309 11.1862 2.26623 10.3142 2.63997C9.45342 3.00238 8.63799 3.4554 7.86786 3.97638C7.09772 4.49735 6.38422 5.08627 5.73866 5.73183C5.09311 6.37738 4.49286 7.11354 3.98321 7.86102C3.46224 8.63115 3.00922 9.44659 2.6468 10.3073C2.27306 11.1794 1.98993 12.0854 1.79739 13.0254C1.60486 13.9768 1.50293 14.9508 1.50293 15.9361C1.50293 16.9214 1.60486 17.8954 1.79739 18.8467C1.98993 19.7754 2.27306 20.6815 2.6468 21.5535C3.00922 22.4143 3.46224 23.2297 3.98321 24.0112C4.50418 24.7813 5.09311 25.4835 5.73866 26.1404C6.39554 26.7972 7.12037 27.3862 7.86786 27.8958C8.63799 28.4168 9.47608 28.8698 10.3142 29.2322C11.1862 29.606 12.0923 29.8891 13.021 30.0816C13.9723 30.2742 14.9463 30.3761 15.9316 30.3761C16.9169 30.3761 17.8796 30.2742 18.8423 30.0816C19.7709 29.8891 20.677 29.606 21.5604 29.2322C22.4211 28.8698 23.2365 28.4168 24.0067 27.8958C24.7768 27.3748 25.4903 26.7859 26.1359 26.1404C26.7927 25.4835 27.3817 24.7586 27.8913 24.0112C28.4123 23.241 28.8653 22.4143 29.2277 21.5535C29.6015 20.6815 29.8846 19.7754 30.0771 18.8467C30.2697 17.8954 30.3716 16.9214 30.3716 15.9361C30.3716 14.9508 30.2697 13.9768 30.0771 13.0254ZM15.9316 3.60264C19.0574 3.60264 21.9001 4.76916 24.0746 6.68317C24.0407 6.72847 22.2965 9.40129 17.6304 11.1454C15.5239 7.27209 13.2022 4.19156 13.0096 3.9424C13.9496 3.72722 14.9236 3.60264 15.9316 3.60264ZM12.953 3.96505C12.9643 3.95372 12.953 3.95372 12.953 3.96505ZM10.6653 4.78049C10.8351 4.99567 13.1116 8.09885 15.2521 11.8929C9.32884 13.4558 4.18707 13.3992 3.86996 13.3879C4.65142 9.57117 7.2223 6.40003 10.6653 4.78049ZM6.74663 24.1697C4.78732 21.9952 3.58682 19.1072 3.58682 15.9361C3.58682 15.8002 3.59815 15.6756 3.59815 15.551C3.81333 15.551 9.90644 15.6983 16.26 13.7956C16.6111 14.4864 16.9509 15.1999 17.268 15.8908C17.1095 15.9361 16.9396 15.9814 16.781 16.038C10.1216 18.1899 6.74663 24.1697 6.74663 24.1697ZM15.9316 28.2696C13.0549 28.2696 10.4387 27.2842 8.34353 25.6534C8.38883 25.5628 10.7785 20.4776 18.0268 17.952C18.0495 17.9407 18.0834 17.9294 18.1061 17.9294C19.8389 22.4369 20.5524 26.2083 20.7336 27.2956C19.2613 27.9185 17.6304 28.2696 15.9316 28.2696ZM22.8175 26.163C22.6929 25.4155 22.036 21.8027 20.4165 17.3518C24.4031 16.7176 27.8573 17.8048 28.1065 17.8954C27.5629 21.327 25.5809 24.2943 22.8175 26.163ZM19.669 15.4038C19.5784 15.1886 19.4878 14.9848 19.3972 14.7696C19.1367 14.158 18.8649 13.5691 18.5704 12.9801C23.4404 10.9982 25.4224 8.13283 25.445 8.09885C27.1665 10.2054 28.2198 12.8895 28.2537 15.8115C28.0839 15.7775 23.9047 14.8715 19.669 15.4038Z" fill="currentColor"/>
+</svg>
+</a>
+        </div>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 Sijo M Peter</span><span>Designed in Figma. Built with code and AI.</span></div>
+    <img class="footer-art" src="../assets/v2/footer-graphics.svg" alt="" width="1300" height="500" loading="lazy" decoding="async">
+  </div>
+</footer>
+<script>
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* floating nav: compact after the first screen, menu on small screens */
+  const nav=document.getElementById('nav'),burger=document.getElementById('burger');
+  const onScroll=()=>nav.classList.toggle('compact',scrollY>140);onScroll();addEventListener('scroll',onScroll,{passive:true});
+  const close=()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Open menu')};
+  burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu')});
+  document.querySelectorAll('#mmenu a').forEach(a=>a.addEventListener('click',close));
+  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))close()});
+
+  /* active nav link (home only): highlight only while the section spans the middle of the screen */
+  const navLinks=[...document.querySelectorAll('.links a[data-sec]')];
+  if(navLinks.length){const secs=navLinks.map(a=>[a,document.getElementById(a.dataset.sec)]).filter(x=>x[1]);let nraf=0;
+    const mark=()=>{nraf=0;const y=innerHeight*0.45;let cur=null;secs.forEach(([a,el])=>{const r=el.getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=a});navLinks.forEach(a=>a.classList.toggle('on',a===cur))};
+    mark();addEventListener('scroll',()=>{if(!nraf)nraf=requestAnimationFrame(mark)},{passive:true});addEventListener('resize',mark)}
+
+  /* reveal */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.06});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  /* button fill size: enough for the disc to cover the whole pill */
+  const sizeBtns=()=>document.querySelectorAll('.btn').forEach(b=>{const w=b.offsetWidth,d=b.querySelector('.bi');if(!d||!w)return;b.style.setProperty('--grow',Math.ceil((w*2.1)/d.offsetWidth))});
+  sizeBtns();addEventListener('resize',sizeBtns);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sizeBtns);
+
+  /* rotating word: design -> build -> ship */
+  const rot=document.getElementById('rot');
+  if(rot){const ws=[...rot.children];let i=0,t=0;
+    if(reduce){ws.forEach((w,j)=>w.classList.toggle('on',j===1))}
+    else{const next=()=>{const cur=ws[i],nx=ws[(i+1)%ws.length];
+        cur.classList.remove('on');cur.classList.add('out');
+        nx.classList.add('reset');nx.classList.remove('out');void nx.offsetWidth;nx.classList.remove('reset');nx.classList.add('on');
+        i=(i+1)%ws.length};
+      const start=()=>{if(!t)t=setInterval(next,2600)},stop=()=>{clearInterval(t);t=0};
+      new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!document.hidden?start():stop())).observe(rot);
+      document.addEventListener('visibilitychange',()=>document.hidden?stop():null)}}
+
+  /* copy email: the whole address is the control; a note confirms */
+  document.querySelectorAll('.ct[data-copy]').forEach(b=>{const note=b.parentElement.querySelector('.ct-note');let to;b.addEventListener('click',async()=>{let msg='Copied to clipboard';try{await navigator.clipboard.writeText(b.dataset.copy)}catch(e){const r=document.createRange();r.selectNodeContents(b);const s=getSelection();s.removeAllRanges();s.addRange(r);msg='Selected, press Ctrl/Cmd+C'}note.textContent=msg;note.classList.add('show');clearTimeout(to);to=setTimeout(()=>{note.classList.remove('show');setTimeout(()=>{note.textContent=''},300)},1800)})});
+  window.__reduce=reduce;
+})();
+
+/* ---------- Microsoft Clarity tracking: custom events + tags ----------
+   Events: case_card_click, case_locked_click, case_study_open, cs_reached_<section>, cs_read_complete,
+   contact_view, email_copy, whatsapp_click, linkedin_click, medium_click, dribbble_click, resume_download,
+   get_in_touch_click, dwell_<section> (10s+ spent in a section).
+   Tags: page_type, resume_from, top_section, time_<section>. */
+(()=>{
+  const C=(...a)=>{try{if(typeof window.clarity==='function')window.clarity(...a)}catch(e){}};
+  const ev=n=>C('event',n), tag=(k,v)=>C('set',k,String(v)), keep=r=>C('upgrade',r);
+  const isCase=!!document.querySelector('[data-cs]');
+  tag('page_type',isCase?'case_study':'home');
+  if(isCase){ev('case_study_open');keep('case study opened')}
+
+  /* clicks */
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a,button'); const card=e.target.closest('#work .case');
+    if(card){ if(card.querySelector('.soon')) ev('case_locked_click'); else ev('case_card_click'); }
+    if(!a) return;
+    const href=a.getAttribute('href')||'';
+    if(a.matches('[data-copy]')){ev('email_copy');keep('email copied')}
+    else if(/whatsapp\.com|wa\.me/.test(href)){ev('whatsapp_click');keep('whatsapp')}
+    else if(/linkedin\.com/.test(href))ev('linkedin_click');
+    else if(/medium\.com/.test(href))ev('medium_click');
+    else if(/dribbble\.com/.test(href))ev('dribbble_click');
+    else if(a.hasAttribute('download')||/\.pdf($|\?)/.test(href)){
+      tag('resume_from',a.closest('footer,#contact')?'footer':a.closest('.mmenu,.menu,[class*="mobile"]')?'menu':'nav');
+      ev('resume_download');keep('resume download')}
+    else if(/#contact$/.test(href))ev('get_in_touch_click');
+  },true);
+
+  /* section reach (fires once each) */
+  if('IntersectionObserver' in window){
+    const once=new Set();
+    const hit=n=>{if(once.has(n))return;once.add(n);
+      if(n==='contact'){ev('contact_view')} else {ev('cs_reached_'+n); if(n==='outcome'){ev('cs_read_complete');keep('read case study')}}};
+    /* a case study section counts as reached once its top passes the middle of the screen, however tall it is */
+    const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){hit(x.target.dataset.cs);io.unobserve(x.target)}}),{rootMargin:'0px 0px -45% 0px',threshold:0});
+    document.querySelectorAll('[data-cs]').forEach(s=>io.observe(s));
+    const ct=document.getElementById('contact');
+    if(ct){const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){hit('contact');io2.disconnect()}}),{threshold:.35});io2.observe(ct)}
+  }
+
+  /* dwell: time spent per section (section under the middle of the screen, tab visible only) */
+  const zones=isCase
+    ? [['case_study',document.body]]
+    : [['hero',document.querySelector('.hero')],['hero',document.getElementById('what')],['work',document.getElementById('work')],
+       ['about',document.getElementById('about')],['career',document.getElementById('career')]];
+  const contact=document.getElementById('contact'); if(contact) zones.push(['contact',contact]);
+  const t={},fired=new Set(); let lead='';
+  const bucket=s=>s<10?'under 10s':s<30?'10-30s':s<60?'30-60s':s<180?'1-3 min':'3 min+';
+  const cur=()=>{const y=innerHeight/2;let hit='';for(const [n,el] of zones){if(!el)continue;const r=el.getBoundingClientRect();if(r.top<=y&&r.bottom>=y)hit=n}
+    if(isCase&&contact){const r=contact.getBoundingClientRect();if(r.top<=y)hit='contact'}return hit};
+  setInterval(()=>{if(document.hidden)return;const n=cur();if(!n)return;t[n]=(t[n]||0)+1;
+    if(t[n]>=10&&!fired.has(n)){fired.add(n);ev('dwell_'+n)}
+    if(t[n]%5===0)tag('time_'+n,bucket(t[n]));
+    const top=Object.keys(t).sort((a,b)=>t[b]-t[a])[0]; if(top&&top!==lead&&t[top]>=5){lead=top;tag('top_section',top)}
+  },1000);
+})();
+
+/* designer videos: play only while on screen, still poster for reduced motion */
+(()=>{const vs=[...document.querySelectorAll('video.cs-vid')];if(!vs.length)return;
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vs.forEach(v=>{v.muted=true;if(rm){v.removeAttribute('autoplay');v.pause();return}
+    if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(x=>{x.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.2}).observe(v)}});
+})();
+
+/* subtle click sound on clickable elements (Web Audio: pre-decoded, plays instantly, ~40% volume) */
+(()=>{
+  const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+  let ctx=null, buf=null, gain=null;
+  const SRC='data:audio/wav;base64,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6//c/9H/5P/y/+P/7f/w/wUABQD6/+T/7P/4//n/+v8AAAsAEwD4/9f/8v/+/xAA7/8LACkAIAAGAPD/FgABAPX/AwAIABwAMAAgAAAA3v///w4AJQAUAA0AHgAFAAEA7/8DAAgAFAASACQAGgASABQAAwArAB8ADgAPABYAJQAGABAAEgAlABcA/v8TABoANQAqACgAHAAdAPX//P8aADAAOQAKABYABQATAAYAIwAgABMAEADx/xMAEwAsAPz/FQAbABkANQAAABwABQAVACIAFgAhACkAIwD9/wIAGAA3AEgANQAWAA4ACgAaADkAGgAYACYAFAALAA0AMQBFACYAFwAYAB0AKgAiABIABgAqACEAJQAcAAkAIQAcACAAHgA2ACkAJwAeABoAMAAqADAAMAAkAAwAKgAtACoAOgAvADoAIwALABgAMgAmADgARwBBAD0AFAAMABwALwAvADIAPgA4AD8AGwAWABsAFQA8ACwANQBCADgAJgAcABQAFgAvADkALAAfADwAKgAhABkAFQA+ACsAKAAmADQALwAEAAoAIAA6ABoAJAAeACYAOwAoACQAEAAvACYALwAmAB0ALwArACUAFwAnACwAHwAAACMARgA/ACkAGQAdABsAFgAQACwALQAgAP//GAAnAB4AJgATACMAGgAdAA8AFAAjABYAGQAhACIAGAAGAPz/DQAqACQAHwAmABYAEAAQACoAGQAcACgANQAuAAMACAANACEAEwAMACMAGgAHAA4ALgAzACoACgANABMACwAqAB4AIAALAAoAAwAOAB4AHAAjAAwAFAAKACEAJgAuABkAFgAaAB8AJAARACwAJQAdAP7/GwAaABkAGwACABgAKgAsABcAJgANAAkADQAVACAALgAkAAUAAQD3/xMAEgAdACEAJgAYAAEACgALACwAHAAgAA8ADAAhAAQACAABAB8AFgATACIADwASAPf//f8UABoAFQATABwACQAIAAIABAALAA8AFgADAP7/8v8JABIACAAGAP//GgAAAAQACAALABUA//8CAPf/GgDw//b/DAAHABEAAAAEAPH/FQD1/xEAEAAIABsA7f////D/BAADAAcAAQD2//b/6////+v//P/6//z/CQAPAPv/5P/8/+///P/9//3//f/v/+v/7f8IAPv/AQD6/+3//f8RAAMA9f//////AgDu/wcACQADAPz//P/2/wMABAD+/w8A8P8JAA0ACQD8/wUACwD5/wcA/f8LAP7/9f/5/wAAEAAQAA4A8/8PABcADAANAP3/CwAOAP//+/8EAA8ACgABAAgAGAAYAAoACwADAAUAHAAPAAYAEQD//wYACgD1/woAGgAMAAIACgACAAIA+//2/wwADgANAAcAAQD+/wEA+v/5/wIACAALAAAA/f////3///////r//v8LAAcAAwD//wAABgD5//X//f/8//D/9v/2//L/+v8DAPr/9//x//L/9//t//j////0/+//8v/o//H/9//8//T/9//4//n/9v/j//X/9f/5//z/9f/u/+7/5v/v/wEA/f/7//f/+//4/+r/4v/y//f//P8AAAMAAAD4//b/7v/6/wEAAQD3//j//P/1//v//P/8//X/8/8FAAAA/f////n/9f/t//3/+P/w//b/9P/5//j/BAACAP3/+v/v//f/9v/z//7//v/y/+3/8v/6//z/+f/+//3/+//8/+r/7//z//L/9//w//r/9f/3//X/9P/5//3/9v/o/+z/9//4//H/6v/w//b/8v/x/+7/9f/1//L/8f/5//b/6f/Z/97/7f/q//H/9v/2//v/7P/n/+X/6f/v/+n/6f/j/+//8P/o/+f/7P/q/+z/5P/w//n/9P/f/9T/6v/k/+n/6P/n/+7/7P/m/+b/7f/l/+z/5P/l/+n/5P/v/9r/3//o/+3/9f/n/+3/6f/o/+D/2f/j/+z/7P/p//D/6//n/+j/5P/w//P/7v/t/+n/6P/c/+z/6P/v/+z/4v/v/+3/9P/w/+//6f/o/+7/8f/j/+3/6P/o/+7/7f/x/+//9P/o/+//6//p/+7/7P/j/+j/5v/q//D/8f/s/+z/7v/s//P/8v/s/9//7P/n/+v/8P/u//D/7f/k/+T/5v/u//X/5//r/+H/4//t/+b/4v/n/+n/6f/s//D/8v/m/+n/5v/m/+j/6//0/+7/4f/l//H/5//i/+n/8P/o/+T/5//o/+3/4//j/+f/3//n/+v/6//n/9v/5P/g/+T/6v/k/+H/3v/b/+r/7P/o/+7/5P/q/+X/3//l/+j/7P/i/9n/5v/s//H/6f/Z/+f/5//s/+f/3//n/+j/5//n/+b/6P/p/+X/2f/g//T/8P/o/+b/6f/k/+b/4v/g/9//4P/r/+3/7v/g/+3/8f/e/+f/5//x/+//5P/y/+//7f/g/+P/7f/q/+r/6f/r/+f/6v/r/+n/6//x/+//7//u/+b/6v/x/+//8v/t/+7/7f/n/+r/5//y//f/7v/v//L/6f/y/+r/7P/y/+//9f/u/+7/8P/r/+7/6//q//b/7P/r/+3/6f/w//L/4f/o/+3/7v/t/+j/7f/m/+f/7v/v/+v/5//s/+//6//v/+3/6f/j/+b/6//w/+z/6//q/+f/7P/q/+//6f/r//D/8v/w/+b/6//m/+L/6//1/+//5//h/+f/9P/o/+7/6f/p/+r/4f/t/+j/6//t/+X/5f/s//P/7f/w/+//6//w//T/9v/z//P/6v/5//v/9P/x/+//+//z//r/9P/0//b/9v/0//f//P/6//7/+f/9//r//f/8//b/+//7/wIA/f/3//7/+/8GAAEAAAD7//z/BgACAAgAAwD///v/BAADAAQABwAEAP//+v8BAAoACQAFAPr//f8LAAQABgADAAQAAAD+/wcABgACAAEAAQAAAAcAAgACAP//+v8CAAUAAwAFAAEAAAAEAPf//P8EAAAAAAD8//3/AAD8//v//P/2//3/AwAAAP3/+v/8/////f/6//3///8FAP7/+f8AAPn/AwAEAAIA/f/9/wEAAAAEAPv/AQAEAAgAAAAAAAkABgAJAAcABAADAAYABQAFAAoACwAAAAUABgAHAAwADAAMAAYACwANAAwADgALAAsADwAPABAADgANABAAEgASABMADAAOABAAEQAQAA0AFAAVABYAFgAUABQAGgAWABcAGQAcABcAEwAVABUAHAAZABwAFQAaAB0AGwAgACEAHQAYAB0AIAAeAB0AGQATABwAGwAaABgAHAAXAA8AFgAXABsAGAAWAA4ADgATABUAGAAYABoAEgAVABQAEQAOABYAFAATABcAGAAZABoAGgAWABAAEgAZABUAGAATABAAEQAQABIADAAHABIAEAARABUADQAMAAkADQAKABAAFAAPAA0AEQALAAYADQALAA4ADgANAAoADwAMAAcACAALAA8ACQAQABEACgAOAAoABgANAAwADgAKAAMABwAHAAoACwAIAAgADQAPAAwADwALABAABwAMAA4ACgATABEAEAANABIADgAPAA4AEwASAA8AFgAXABEADQATABQAGAAQABcAEwAVAB0AEAASAA4ADwANAA0ADgASABcADgAMAAkAEgAQAA4AEwASABIADwAQAA4AEAAPABMAEwAWABIADAAQAA8AFgASABIAEwATABIACgANAA4ACQAPABYAEAANAA8ADAALAAkABgAKAA8ACwAHAAUACwANAAcACQAEAAgACAAHAAYAAwAGAAUAAgD//wUABwAIAAgAAgADAAcABQAFAAQABgAKAAwADAAGAA4ABgAEAAwACQAJAAkACQAFAAQABwAKAAYACAAKAAoACQANAAsABwAIAAsADAAGAA8ABgAKABMACwASAAsADAASAA0AGAAQABEAFwATABYAEgAWABcAGwAXABgAFQAZAB0AEAAYABkAGwAZABUAEAAVABgAGgAZABYAGQAUABYAFAAZABYAGAAZABoAGAAZAB0AFgAeABYAFwAcABoAGwAWABgAEgAWABoAFAAWABAAEwAUABQAFQAOAA8AEwATABIACwASAAwABwANAAMACwAMAAkABwAMAAgACwD//wEACgD//wkABQAJAAoABgADAAEAAQAJAAYABgAJAP7//f8CAP//AQAEAP3/AAD9//7//v/8//v/+//7//3//f/4//v//f/+//3///8AAAYAAAD//wEA/f8CAP3//P8HAAIAAwAGAP7/BwAIAAMACAAJAAkADwAJAAkADQAKAA8ACQALABMAEQASAA8ACgATABIADgATABMAEwAVABMAEgAYABgAGAAXABQAHAAYABUAGwAXABwAHQAUAB4AHQAbACIAHQAiAB4AGAAcABwAGgAlACMAHwAhABwAHwAgABwAHwAmACcAHgAfABsAHwAaABkAIgAaACQAHgAWABgAGQAZAB4AHAAaABgAFwAaABMAFAAZABMAEwAWABAAFQATAA4ADQARABQAEQANAA4ADwAMAAwADQAOAA4ABAAGAAoACAAEAAIAAwABAAcAAwAGAAMAAAAFAAAA//8BAP//AgABAPv////+//7//f/+/wIAAgACAP3//P/8/wEA/f/7//3/+v////3/+//7//7//f////7/+//6//v/+v/9//z//f/+//z/+f/7//n/+v/9//b//f/8//v/+v/6//v//P/6//3//v8AAAEA+P8AAAMA//8AAPn/+f8BAAAA/f/+/////f8BAPr/+/8BAAIAAgABAAMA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3v/1/9z//v/Z/+z/5v/X/wUA5P/o//b/+P/u//L/4//w/+3//P/8//3/8v8DAPf/BAASAAUA/v/+/wgAAwAVAPD/EAAIAAkAFQAQAA4ABQAHACMABwAAACgAAAAEABEAAgAQABAAFgAUAA4AHQALAAcAFwAeABQAIwAcAAwADQATABUAHgAKABYAEAADABcAFQAsAB8AFQAHABgAGQAYABYAEwAUAAoAGwARAA4ACAADAAgABwAaABIABwANABcABwAAAAsAAgAJAAYA+f/y/xEA/f/1/wQA/f/z//v/AgD6//z/BQAAAPv/AADm//r//P8EAPr/6//z/+H/8v8CAPL/8/8BAPX/8v/4/+7/+P/7//L/3//q/wgA7//5//f/7f8AAPn/+v/3//D/8f/t//r/7v8AAPX/9v/0//L/AwDo/wMA6//5//7/AQD+//P/CADt/wMABQD+//r//P/s//X/CgD//wsA//8HAPz/DAAJAAMAAwD8/w4A/f8QAAMACwAOAAMABQAaAAMAAAAEAPv/EgD9/x0AFwAKAAgAEAAPABIACwAHAB4AAwALAA4ACgAWAAgAEwANABEAFQAAAA4A/v8EABAADwAQAAsAFgANABcAEgAIAAMACAAKAPf/CwAOAA4A/P8JAAwAEAAQAP3/EwAFAA0ADQAFAAIACgAOAPr/BAAEAPv/AQD5//v/BAAMAPP/CwAGAPX/DwD7/w4ADQADAPX/+v8AAPT/AQD///f/AAD+//T/DQADAPL/AQADAPz/+f8IAAAA+f/+//7//f8BAPb/9P8CAPv/9//8//3/+v/7/wIACQD6//3/AQD8//T/9/8CAPf//P8GAP7////7/////P/1/woA+v/7/wkA/f8CAAAA/f8HAP7/+P8IAP//+/8OAAUAAQD3/wUABQD///j/AQARAAgACgAEAAQA/f8AAAEABAANAP7//v8QAAwAAAD9/wkABgAAAAEAAAAFAAcA/v8FAAcABQD6/wYABAAGAAcAAgAHAAAACAD+/wsA/v8BAAYABwADAPv///8DAAsAAQD+//7/BwAEAAYAAgD7/wYAAgD+/wQA/f/4////+P8BAP//+/8AAAMA/P/4/wcA+P8CAAEA///2//j/AQD2/wUA+f8BAP3/9v/6//T/AQD7//b/+v8EAPz////+//v//P/2//3/9//9//r/+f/8//j//v/3/wAA+f/4/wAA9/8GAP7/+P/5//7/+f/8/wMA9//+//n/+//3//z/AgD8//3//f/9//7/AQD4////AAD6/wAAAQABAAAA/f/+/wIA/v/+/wMAAAD7/wAA+/8BAAUAAQD8/wEABAD//wQAAAD9//3/BgAAAP7/AAD+/wEA//8BAAAA//8CAAMA/f8BAAAABwAAAPz/AwD+/wYABQAAAP//AAAAAP3/+f8AAAAA/P8DAAEA+v8BAAMAAQAAAAEA/v///wAA+/////3//v/+//7//f////n//P/+//7/AAD9//7//f/9//3/AAD8/wAA/f/6//7/9//6//3//v/9//3//f/6//z/+v/6//7/AAD7//3/AAD9//n////+//z/+//6//z//P/8//7//v/9/////f////v//P/+/////v/+//7/AAD///3////+/wEA///+/////v8CAAAAAAD///7/AwABAAEA/////wMAAQAAAAEAAAACAAEAAQACAAEAAQACAAIAAQAAAAAAAAADAAIAAgACAAIAAgAAAAEAAgACAAIABAAAAAEAAQAAAAQAAQACAAIAAAABAAAAAQADAAMAAQABAAEAAQADAAEAAQABAAAAAgABAP//AgAAAAIAAgAAAAAAAAABAAEAAQAAAAEAAAABAAAAAAACAAEAAAAAAAAA//8AAP//AAAAAP//AAAAAP//AQD/////AQAAAAAA//8AAAAA//8AAAAA//8AAAAAAAD//wAAAAAAAAAA//8AAAAA//8AAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+  const init=()=>{ if(ctx) return; try{ ctx=new AC(); gain=ctx.createGain(); gain.gain.value=0.4; gain.connect(ctx.destination);
+    fetch(SRC).then(r=>r.arrayBuffer()).then(a=>ctx.decodeAudioData(a,d=>{buf=d})).catch(()=>{}); }catch(e){} };
+  const SEL='a[href],button,[role="button"],[data-copy],summary,label[for],#work .case';
+  addEventListener('pointerdown',e=>{
+    if(e.button&&e.button!==0) return;
+    const el=e.target.closest(SEL); if(!el) return;
+    const card=el.closest('#work .case'); if(card&&card.querySelector('.soon')&&!e.target.closest('a,button')) return;
+    init(); if(ctx.state==='suspended') ctx.resume();
+    if(!buf) return;
+    const s=ctx.createBufferSource(); s.buffer=buf; s.connect(gain); s.start(0);
+  },{capture:true,passive:true});
+  /* warm up so the first click is already decoded */
+  addEventListener('pointermove',init,{once:true,passive:true}); addEventListener('touchstart',init,{once:true,passive:true});
+})();
+
+/* case page: gentle parallax on the hero phones */
+(()=>{
+  if(window.__reduce)return;
+  const ph=[...document.querySelectorAll('.hero-stage .ph')];if(!ph.length)return;
+  let raf=0;const upd=()=>{raf=0;const y=Math.min(scrollY,700);ph.forEach((p,i)=>{const k=[0.06,-0.04,0.08][i]||0;p.style.translate=`0 ${(y*k).toFixed(1)}px`})};
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+})();
+
+</script>
+</body>
+</html>
