@@ -529,6 +529,24 @@ section.cs.alt{background:var(--surface)}
 .why p{font-size:16px;line-height:26px;color:var(--ink-2)}
 @media (max-width:900px){.own{grid-template-columns:1fr 1fr}.states{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.own,.states{grid-template-columns:1fr}.eg-f{grid-template-columns:1fr!important}}
+
+.center-block{margin-bottom:64px}
+.egs{margin-top:0!important}
+.states{margin-top:32px!important}
+.ended{margin-top:72px}
+.ended-h{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-bottom:28px}
+.ended-h p{font:600 22px/30px var(--display);letter-spacing:-.02em;color:var(--ink)}
+.ended-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
+.end-c{background:#F8F8FA;border-radius:22px;padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;position:relative}
+.end-c+.end-c::before{content:"→";position:absolute;left:-17px;top:26px;width:14px;text-align:center;color:var(--muted);font:500 14px/1 Inter,sans-serif}
+.end-n{font:600 11.5px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.end-c h3{font:600 18px/24px var(--display);letter-spacing:-.01em;color:var(--ink)}
+.end-c ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.end-c li{position:relative;padding-left:16px;font-size:15px;line-height:22px;color:var(--ink-2)}
+.end-c li::before{content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+@media (max-width:1199px){.center-block{margin-bottom:56px}}
+@media (max-width:900px){.ended-row{grid-template-columns:1fr}.end-c+.end-c::before{display:none}}
+@media (max-width:767px){.center-block{margin-bottom:40px}.ended{margin-top:56px}}
 </style></head>
 <body>
 <header class="fnav has-back" id="nav">
@@ -714,12 +732,15 @@ section.cs.alt{background:var(--surface)}
       <div class="oc rv" style="--d:.06s"><div class="big">1 tap</div><h3>From idea or reminder to the room</h3><p>Join from the community page, or straight from a notification. Before, members had to leave the app for Discord</p></div>
       <div class="oc rv" style="--d:.12s"><div class="big">18 months</div><h3>Live in the product</h3><p>On iOS and Android from 2024, until Marketfeed moved to automated trading</p></div>
     </div>
-    <div class="why rv">
-      <span class="co-lab">Why Audio Rooms ended, after about 18 months</span>
-      <p>Marketfeed was built as communities. Each one was led by a trader, for a style like daily swing trades, weekly options or option buying. The trader shared ideas and traded live, and members listened and placed the same trades by hand. Audio Rooms filled that gap between the trader and the members</p>
-      <p>Then the product changed direction. Each trader's way of trading became an automated strategy. Members now subscribe to a strategy, and its trades run in their account on their own. The separate communities became one</p>
-      <p>With trades running automatically, members no longer needed to hear a trader live to act. The feature did not fail, and it was not about cost. The product it served had changed</p>
+    <div class="ended">
+      <div class="ended-h rv"><span class="co-lab">Why Audio Rooms ended</span><p>The feature did not fail. The product it served changed.</p></div>
+      <div class="ended-row">
+        <div class="end-c rv" style="--d:0s"><span class="end-n">01 · Before</span><h3>Trader-led communities</h3><ul><li>A trader shared ideas and traded live</li><li>Members listened and placed the same trades by hand</li><li>Audio Rooms connected the two</li></ul></div>
+        <div class="end-c rv" style="--d:0.06s"><span class="end-n">02 · The shift</span><h3>Automated strategies</h3><ul><li>Each trading style became a strategy</li><li>Members subscribe, and trades run on their own</li><li>Separate communities became one</li></ul></div>
+        <div class="end-c rv" style="--d:0.12s"><span class="end-n">03 · The result</span><h3>No gap left to fill</h3><ul><li>Members no longer needed to hear a trader live to act</li><li>Not a cost or usage problem</li><li>Rooms retired after about 18 months</li></ul></div>
+      </div>
     </div>
+  </div>
   </div>
 </section>
 
