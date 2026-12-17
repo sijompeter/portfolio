@@ -495,6 +495,37 @@ h1,h2,h3{text-wrap:balance}
 }
 @media (prefers-reduced-motion:reduce){.av.talk::after,.wv i,.hi .wave{animation:none}}
 
+
+/* === mobile-fix 17-Dec-2026 (revert: git tag pre-mobile-fix-17dec) === */
+html{background:var(--bg)}
+.sc::before,.ph .sc::before,.phone .scr::before{display:none!important}
+@media (hover:none),(pointer:coarse){.lcur,.ccur{display:none!important}}
+@media (max-width:767px){
+  .fnav{transition:transform .45s var(--ease),opacity .3s var(--ease)}
+  .fnav.nav-hide{transform:translateY(calc(-100% - 48px - env(safe-area-inset-top,0px)));opacity:0;pointer-events:none}
+}
+
+.tags{display:flex;flex-wrap:wrap;gap:10px 10px}
+.tag{white-space:nowrap}
+@media (max-width:767px){
+  .hero .btns{width:auto;flex-direction:row;align-items:center;justify-content:center}
+  .hero .btns .btn{width:auto}
+  .based{margin-top:14px;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:9px;padding:8px 14px 8px 12px;border-radius:999px;font-size:12px;line-height:18px;text-align:left;max-width:100%}
+  .based .pin{flex:none}
+  .based b{font-size:10.5px;letter-spacing:.08em}
+  .stats{padding-left:16px;padding-right:8px}
+  .tags{gap:10px 10px}
+}
+@media (min-width:360px) and (max-width:767px){.based>span:last-child{white-space:nowrap}}
+@media (max-width:767px){
+  .tag{padding:9px 14px;font-size:12.5px}
+  .career.swipe{height:auto!important}
+  .career.swipe .tl-pin{position:relative;top:auto;height:auto;overflow:visible}
+  .career.swipe .tl-stage{flex:none;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+  .career.swipe .tl-stage::-webkit-scrollbar{display:none}
+  .career.swipe .tl-track{position:relative;inset:auto;height:100%;transform:none!important;will-change:auto}
+  .career.swipe .tl-count{bottom:14px}
+}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -1173,7 +1204,43 @@ h1,h2,h3{text-wrap:balance}
   const sec=document.getElementById('career');if(!sec)return;
   const pin=sec.querySelector('.tl-pin'),stage=sec.querySelector('.tl-stage'),track=sec.querySelector('.tl-track'),line=sec.querySelector('.tl-line'),items=[...track.querySelectorAll('.tl-item')],count=sec.querySelector('.tl-count b');
   let travel=0,raf=0;
+  let swipe=false;
+  const layoutSwipe=()=>{
+    const vw=innerWidth,cw=Math.min(320,vw*0.82),pill=34,gapCard=39;
+    sec.classList.add('swipe');sec.style.height='';stage.style.height='';
+    items.forEach(it=>{it.style.setProperty('--cw',cw+'px');it.classList.remove('up','odd');it.classList.add('down')});
+    const ch=Math.max(...items.map(it=>it.querySelector('.tl-card').offsetHeight));
+    const start=(vw-cw)/2,step=cw+20,ly=pill+30;
+    line.style.setProperty('--ly',ly+'px');line.style.setProperty('--l0',(start+cw/2)+'px');line.style.setProperty('--lw',((items.length-1)*step)+'px');
+    items.forEach((it,i)=>{it.style.setProperty('--x',(start+i*step)+'px');it.style.setProperty('--ly',ly+'px');
+      const card=it.querySelector('.tl-card'),stem=it.querySelector('.tl-stem'),date=it.querySelector('.tl-date');
+      card.style.bottom='';card.style.top=(ly+gapCard)+'px';stem.style.top=ly+'px';stem.style.height=gapCard+'px';date.style.top=(ly-18-30)+'px'});
+    track.style.width=(start*2+(items.length-1)*step+cw)+'px';
+    stage.style.height=(ly+gapCard+ch+56)+'px';
+    updateSwipe();
+  };
+  const updateSwipe=()=>{const max=stage.scrollWidth-stage.clientWidth,p=max>0?Math.min(Math.max(stage.scrollLeft/max,0),1):0;
+    line.style.setProperty('--p',p.toFixed(4));
+    if(count)count.textContent=String(Math.min(items.length,1+Math.round(p*(items.length-1)))).padStart(2,'0')};
+  stage.addEventListener('scroll',()=>{if(swipe)updateSwipe()},{passive:true});
+  /* gentle auto-drift to the left once the timeline is on screen; any touch pauses it */
+  (()=>{if(window.__reduce||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    let vis=false,hold=0,run=0,prev=0,pos=-1,done=false;const speed=26;
+    const tick=ts=>{run=0;if(!swipe||!vis||done)return;const dt=prev?Math.min(ts-prev,64):16;prev=ts;
+      if(Date.now()>hold){const max=stage.scrollWidth-stage.clientWidth;if(pos<0||Math.abs(stage.scrollLeft-pos)>3)pos=stage.scrollLeft;
+        pos=Math.min(max,pos+speed*dt/1000);stage.scrollLeft=pos;if(pos>=max-1){done=true;return}}
+      run=requestAnimationFrame(tick)};
+    const go=()=>{if(!run&&!done){prev=0;run=requestAnimationFrame(tick)}};
+    const pause=()=>{hold=Date.now()+6000;pos=-1};
+    ['touchstart','pointerdown','wheel'].forEach(ev=>stage.addEventListener(ev,pause,{passive:true}));
+    stage.addEventListener('touchend',()=>{hold=Date.now()+6000;pos=-1},{passive:true});
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)setTimeout(go,700)},{threshold:.45}).observe(stage);
+    setInterval(()=>{if(vis&&!done)go()},1000);
+  })();
   const layout=()=>{
+    const vw0=innerWidth;swipe=vw0<768;
+    if(swipe){layoutSwipe();return}
+    sec.classList.remove('swipe');track.style.width='';stage.style.height='';stage.scrollLeft=0;
     const vw=innerWidth,sh=stage.clientHeight,mobile=vw<768;
     const cw=mobile?Math.min(320,vw*0.82):Math.min(410,Math.max(340,vw*0.29));
     items.forEach(it=>it.style.setProperty('--cw',cw+'px'));
@@ -1199,7 +1266,7 @@ h1,h2,h3{text-wrap:balance}
     sec.style.height=(pin.offsetHeight+travel)+'px';
     update();
   };
-  const update=()=>{raf=0;
+  const update=()=>{raf=0;if(swipe)return;
     const r=sec.getBoundingClientRect(),max=sec.offsetHeight-pin.offsetHeight;
     const p=max>0?Math.min(Math.max(-r.top/max,0),1):0;
     track.style.transform=`translate3d(${(-p*travel).toFixed(1)}px,0,0)`;
@@ -1223,6 +1290,14 @@ h1,h2,h3{text-wrap:balance}
   layout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 })();
 
+</script>
+
+<script>/* mobile-fix 17-Dec-2026: hide the floating nav while scrolling down on phones so Safari's top bar stays clear */
+(()=>{const nav=document.querySelector('.fnav');if(!nav)return;const mq=matchMedia('(max-width:767px)');let last=scrollY,acc=0,t=0;
+addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const y=scrollY,d=y-last;last=y;
+if(!mq.matches||nav.classList.contains('open')||y<80){nav.classList.remove('nav-hide');acc=0;return}
+acc=(d>0)===(acc>0)?acc+d:d;if(acc>24)nav.classList.add('nav-hide');else if(acc<-24)nav.classList.remove('nav-hide')})},{passive:true});
+mq.addEventListener&&mq.addEventListener('change',()=>nav.classList.remove('nav-hide'))})();
 </script>
 </body>
 </html>

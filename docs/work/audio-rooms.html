@@ -547,6 +547,15 @@ section.cs.alt{background:var(--surface)}
 @media (max-width:1199px){.center-block{margin-bottom:56px}}
 @media (max-width:900px){.ended-row{grid-template-columns:1fr}.end-c+.end-c::before{display:none}}
 @media (max-width:767px){.center-block{margin-bottom:40px}.ended{margin-top:56px}}
+
+/* === mobile-fix 17-Dec-2026 (revert: git tag pre-mobile-fix-17dec) === */
+html{background:var(--bg)}
+.sc::before,.ph .sc::before,.phone .scr::before{display:none!important}
+@media (hover:none),(pointer:coarse){.lcur,.ccur{display:none!important}}
+@media (max-width:767px){
+  .fnav{transition:transform .45s var(--ease),opacity .3s var(--ease)}
+  .fnav.nav-hide{transform:translateY(calc(-100% - 48px - env(safe-area-inset-top,0px)));opacity:0;pointer-events:none}
+}
 </style></head>
 <body>
 <header class="fnav has-back" id="nav">
@@ -944,6 +953,14 @@ section.cs.alt{background:var(--surface)}
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
 })();
 
+</script>
+
+<script>/* mobile-fix 17-Dec-2026: hide the floating nav while scrolling down on phones so Safari's top bar stays clear */
+(()=>{const nav=document.querySelector('.fnav');if(!nav)return;const mq=matchMedia('(max-width:767px)');let last=scrollY,acc=0,t=0;
+addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const y=scrollY,d=y-last;last=y;
+if(!mq.matches||nav.classList.contains('open')||y<80){nav.classList.remove('nav-hide');acc=0;return}
+acc=(d>0)===(acc>0)?acc+d:d;if(acc>24)nav.classList.add('nav-hide');else if(acc<-24)nav.classList.remove('nav-hide')})},{passive:true});
+mq.addEventListener&&mq.addEventListener('change',()=>nav.classList.remove('nav-hide'))})();
 </script>
 </body>
 </html>
